@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christ Martyrs Testimony</title>
+  <meta name="description" content="Christ Martyrs Testimony — Witness, Scripture, and Prophetic Order." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" data-route="home">
+        <span class="brand-mark">†</span>
+        <span class="brand-name">Christ Martyrs Testimony</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="siteNav" aria-label="Primary">
+        <a href="#home" class="nav-link active" data-route="home">Home</a>
+
+        <div class="nav-dropdown" id="aboutDropdown">
+          <button type="button" class="nav-link nav-dropdown-toggle" data-route="about" aria-expanded="false" aria-controls="aboutMenu">
+            About <span class="caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="nav-dropdown-menu" id="aboutMenu" role="menu">
+            <a href="#about" class="dropdown-item" data-route="about" role="menuitem">Our Church</a>
+            <a href="#ministries" class="dropdown-item" data-route="ministries" role="menuitem">Ministries</a>
+            <a href="#branches" class="dropdown-item" data-route="branches" role="menuitem">Branches</a>
+            <a href="#partnership" class="dropdown-item" data-route="partnership" role="menuitem">Partnership</a>
+          </div>
+        </div>
+
+        <a href="#sermons" class="nav-link" data-route="sermons">Sermons &amp; Books</a>
+        <a href="#conference" class="nav-link" data-route="conference">Conference</a>
+        <a href="#contact" class="nav-link" data-route="contact">Visit / Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" class="site-main" aria-live="polite"></main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-title">Christ Martyrs Testimony</p>
+        <p class="footer-sub">Standing on the testimony of Jesus Christ in every generation.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home" data-route="home">Home</a>
+        <a href="#about" data-route="about">Our Church</a>
+        <a href="#ministries" data-route="ministries">Ministries</a>
+        <a href="#branches" data-route="branches">Branches</a>
+        <a href="#partnership" data-route="partnership">Partnership</a>
+        <a href="#sermons" data-route="sermons">Sermons &amp; Books</a>
+        <a href="#conference" data-route="conference">Conference</a>
+        <a href="#contact" data-route="contact">Visit / Contact</a>
+      </div>
+      <p class="footer-copy">&copy; <span id="year"></span> Christ Martyrs Testimony. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
