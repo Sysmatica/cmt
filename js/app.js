@@ -89,7 +89,7 @@
             <article class="card">
               <div>
                 <div class="card-meta">Leadership</div>
-                <h3>Prophet Elias Lechesa</h3>
+                <h3>Pastor Elias Lechesa</h3>
                 <p>Founder of Christ Martyrs Testimony, headquartered in Sasolburg, Free State, with regional assemblies across South Africa.</p>
               </div>
               <a href="#ministries" class="card-link">Explore Ministries</a>

@@ -218,7 +218,7 @@ window.SITE_DATA = {
       id: "holding-fast",
       series: "Expository Series",
       title: "Holding Fast the Confession",
-      speaker: "Prophet Elias Lechesa",
+      speaker: "Pastor Elias Lechesa",
       date: "2026",
       duration: "54 min",
       description: "An expository study on remaining rooted in Christ through trial and compromise."
@@ -227,7 +227,7 @@ window.SITE_DATA = {
       id: "order-of-altar",
       series: "Prophetic Order",
       title: "The Order of the Altar",
-      speaker: "Prophet Elias Lechesa",
+      speaker: "Pastor Elias Lechesa",
       date: "2026",
       duration: "48 min",
       description: "A call back to solemn worship, intercession, and biblical discipleship."
@@ -236,7 +236,7 @@ window.SITE_DATA = {
       id: "faithful-witness",
       series: "End-Time Witness",
       title: "The Faithful and True Witness",
-      speaker: "Prophet Elias Lechesa",
+      speaker: "Pastor Elias Lechesa",
       date: "2026",
       duration: "62 min",
       description: "Preparing the church to stand unshaken with clarity of doctrine in the last days."
@@ -245,7 +245,7 @@ window.SITE_DATA = {
       id: "cost-of-discipleship",
       series: "Discipleship",
       title: "Bearing the Cross Daily",
-      speaker: "Prophet Elias Lechesa",
+      speaker: "Pastor Elias Lechesa",
       date: "2025",
       duration: "51 min",
       description: "Returning to the foundational demands of following Christ in humility and obedience."
@@ -254,7 +254,7 @@ window.SITE_DATA = {
       id: "watchmen-on-walls",
       series: "Intercession",
       title: "Watchmen on the Walls",
-      speaker: "Prophet Elias Lechesa",
+      speaker: "Pastor Elias Lechesa",
       date: "2025",
       duration: "46 min",
       description: "A teaching on sustained corporate prayer and spiritual vigilance for the nations."
@@ -491,7 +491,7 @@ window.SITE_DATA = {
       },
       {
         role: "Host Ministry",
-        name: "Prophet Elias Lechesa",
+        name: "Pastor Elias Lechesa",
         region: "South Africa",
         bio: "Founder of Christ Martyrs Testimony, headquartered in Sasolburg, Free State."
       }
