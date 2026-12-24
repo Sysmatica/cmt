@@ -7,6 +7,7 @@
   const menuToggle = document.getElementById("menuToggle");
   const siteNav = document.getElementById("siteNav");
   const yearEl = document.getElementById("year");
+  let sliderTimer = null;
 
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
@@ -20,21 +21,90 @@
     });
   }
 
+  function stopSlider() {
+    if (sliderTimer) {
+      clearInterval(sliderTimer);
+      sliderTimer = null;
+    }
+  }
+
+  function initHeroSlider() {
+    stopSlider();
+    const slider = document.getElementById("heroSlider");
+    if (!slider) return;
+    const slides = Array.from(slider.querySelectorAll(".hero-slide"));
+    const dots = Array.from(slider.querySelectorAll(".slider-dot"));
+    const prevBtn = slider.querySelector(".slider-prev");
+    const nextBtn = slider.querySelector(".slider-next");
+    if (slides.length <= 1) return;
+
+    let current = 0;
+
+    function goTo(index) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle("active", i === current));
+      dots.forEach((d, i) => d.classList.toggle("active", i === current));
+    }
+
+    function startAuto() {
+      stopSlider();
+      sliderTimer = setInterval(() => goTo(current + 1), 6500);
+    }
+
+    if (prevBtn) prevBtn.addEventListener("click", () => { goTo(current - 1); startAuto(); });
+    if (nextBtn) nextBtn.addEventListener("click", () => { goTo(current + 1); startAuto(); });
+    dots.forEach((dot, i) => dot.addEventListener("click", () => { goTo(i); startAuto(); }));
+
+    startAuto();
+  }
+
   function renderHome() {
-    const pillarsHtml = data.pillars.map((p) => `<article class="card"><div><div class="card-meta">${p.label}</div><h3>${p.title}</h3><p>${p.body}</p></div></article>`).join("");
-    return `
-      <section class="hero">
-        <div class="container">
-          <div class="eyebrow">${data.tagline}</div>
-          <h1>A Warm Home for Faith, Hope &amp; Living Witness</h1>
-          <p class="hero-lead">${data.churchName} welcomes families, youth, and seekers into Scripture-rooted teaching, joyful community, and unshakeable hope in Jesus Christ.</p>
-          <blockquote class="scripture-quote">“And they overcame him by the blood of the Lamb, and by the word of their testimony.”<cite>Revelation 12:11</cite></blockquote>
-          <div class="btn-group">
-            <a href="#conference" class="btn btn-primary" data-route="conference">Annual Conference</a>
-            <a href="#partnership" class="btn btn-outline" data-route="partnership">Partner With Us</a>
+    const slidesHtml = data.heroSlides
+      .map(
+        (s, i) => `
+        <div class="hero-slide ${i === 0 ? "active" : ""}">
+          <div class="hero-slide-bg" style="background-image: url('${s.image}');"></div>
+          <div class="hero-slide-overlay"></div>
+          <div class="hero-slide-content">
+            <div class="eyebrow">${s.eyebrow}</div>
+            <h1>${s.title}</h1>
+            <p>${s.subtitle}</p>
+            <div class="btn-group">
+              <a href="${s.ctaHref}" class="btn btn-primary">${s.ctaText}</a>
+              ${s.secondaryText ? `<a href="${s.secondaryHref}" class="btn btn-outline">${s.secondaryText}</a>` : ""}
+            </div>
           </div>
+        </div>`
+      )
+      .join("");
+
+    const dotsHtml = data.heroSlides
+      .map(
+        (_, i) => `<button type="button" class="slider-dot ${i === 0 ? "active" : ""}" aria-label="Go to slide ${i + 1}"></button>`
+      )
+      .join("");
+
+    const pillarsHtml = data.pillars
+      .map((p) => `<article class="card"><div><div class="card-meta">${p.label}</div><h3>${p.title}</h3><p>${p.body}</p></div></article>`)
+      .join("");
+
+    return `
+      <section class="hero-slider" id="heroSlider" aria-label="Featured Highlights">
+        ${slidesHtml}
+        <button type="button" class="slider-arrow slider-prev" aria-label="Previous slide">&#8249;</button>
+        <button type="button" class="slider-arrow slider-next" aria-label="Next slide">&#8250;</button>
+        <div class="slider-dots">${dotsHtml}</div>
+      </section>
+
+      <section class="hero-quote-strip">
+        <div class="container">
+          <blockquote class="scripture-quote">
+            “And they overcame him by the blood of the Lamb, and by the word of their testimony.”
+            <cite>Revelation 12:11</cite>
+          </blockquote>
         </div>
       </section>
+
       <section class="section">
         <div class="container">
           <div class="section-header"><div class="eyebrow">Our Foundation</div><h2>Rooted in Grace, Truth &amp; Belonging</h2><p>A welcoming church family where every generation can grow in Scripture, prayer, and everyday courage.</p></div>
@@ -132,6 +202,7 @@
   }
 
   function renderRoute() {
+    stopSlider();
     const rawHash = window.location.hash.replace(/^#/, "") || "home";
     const [route, queryString] = rawHash.split("?");
     const params = new URLSearchParams(queryString || "");
@@ -162,6 +233,8 @@
     }
 
     app.innerHTML = html;
+    if (route === "home" || !route) initHeroSlider();
+
     navLinks.forEach((link) => link.classList.toggle("active", link.dataset.route === activeNav));
     dropdownItems.forEach((item) => item.classList.toggle("active", item.dataset.route === route));
 

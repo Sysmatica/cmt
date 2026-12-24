@@ -1,6 +1,48 @@
 window.SITE_DATA = {
   churchName: "Christ Martyrs Testimony",
   tagline: "Witness, Scripture, and Prophetic Order",
+  heroSlides: [
+    {
+      eyebrow: "Welcome Home",
+      title: "A Warm Home for Faith, Hope & Living Witness",
+      subtitle: "Christ Martyrs Testimony welcomes families, young adults, and seekers into Scripture-rooted teaching, joyful fellowship, and unshakeable hope in Jesus Christ.",
+      ctaText: "Visit a Branch",
+      ctaHref: "#branches",
+      secondaryText: "About Our Church",
+      secondaryHref: "#about",
+      image: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1600&q=80"
+    },
+    {
+      eyebrow: "Annual International Convocation",
+      title: "Gathering of Christ Martyrs",
+      subtitle: "Join believers from across the nation and beyond as we gather for sound doctrine, earnest prayer, and bold courage for the hour.",
+      ctaText: "Explore Conference",
+      ctaHref: "#conference",
+      secondaryText: "Register Interest",
+      secondaryHref: "#contact?topic=Conference+Registration",
+      image: "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=1600&q=80"
+    },
+    {
+      eyebrow: "Next Generation & Family",
+      title: "Raising a Strong, Joyful Generation in Christ",
+      subtitle: "From Kids Church and Youth Fellowship to Married Couples, every generation has a welcoming place to grow, serve, and belong.",
+      ctaText: "Explore Ministries",
+      ctaHref: "#ministries",
+      secondaryText: "Join an Outreach",
+      secondaryHref: "#outreaches",
+      image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1600&q=80"
+    },
+    {
+      eyebrow: "Resources & Teaching",
+      title: "Rooted in Scripture & Sound Teaching",
+      subtitle: "Read books by Prophet Elias Lechesa, listen to expository sermons, and stay encouraged through our campaigns and reflections.",
+      ctaText: "Browse Books",
+      ctaHref: "#all-books",
+      secondaryText: "All Sermons",
+      secondaryHref: "#all-sermons",
+      image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1600&q=80"
+    }
+  ],
   pillars: [
     { label: "Pillar I", title: "The Living Testimony", body: "Proclaiming the unchanging witness of Jesus Christ through scripture, prayer, and faithful endurance." },
     { label: "Pillar II", title: "Prophetic Order", body: "Building assemblies grounded in reverence, sound doctrine, and spiritual accountability rather than spectacle." },
