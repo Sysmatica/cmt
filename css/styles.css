@@ -1,15 +1,17 @@
 :root {
-  --bg-obsidian: #0d0c0b;
-  --bg-surface: #151312;
-  --bg-elevated: #1c1917;
-  --text-parchment: #e8e1d5;
-  --text-muted: #a69d8e;
-  --accent-oxblood: #6e2124;
-  --accent-oxblood-hover: #872b2f;
-  --accent-gold: #b89b5e;
-  --border-subtle: rgba(184, 155, 94, 0.22);
-  --border-strong: rgba(184, 155, 94, 0.45);
-  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --bg-obsidian: #faf8f4;        /* Warm linen canvas */
+  --bg-surface: #ffffff;         /* Crisp white cards */
+  --bg-elevated: #f1ede4;        /* Soft sandstone highlight */
+  --text-parchment: #1f2933;     /* Deep warm charcoal text */
+  --text-muted: #52606d;         /* Friendly slate secondary text */
+  --accent-oxblood: #1e3a5f;     /* Primary brand: warm navy blue */
+  --accent-oxblood-hover: #162c47;
+  --accent-gold: #c98a2e;        /* Warm sunrise gold accent */
+  --border-subtle: rgba(30, 58, 95, 0.12);
+  --border-strong: rgba(30, 58, 95, 0.25);
+  --shadow-soft: 0 8px 24px rgba(30, 58, 95, 0.06);
+  --radius: 10px;
+  --font-serif: "Lora", Georgia, serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   --max-width: 1120px;
 }
@@ -29,7 +31,7 @@ body {
   background-color: var(--bg-obsidian);
   color: var(--text-parchment);
   font-family: var(--font-sans);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
@@ -49,7 +51,7 @@ a {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(13, 12, 11, 0.94);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -66,14 +68,15 @@ a {
   align-items: center;
   gap: 0.65rem;
   font-family: var(--font-serif);
-  font-size: 1.35rem;
-  letter-spacing: 0.04em;
-  color: var(--text-parchment);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--accent-oxblood);
 }
 
 .brand-mark {
   color: var(--accent-gold);
-  font-size: 1.15rem;
+  font-size: 1.2rem;
 }
 
 .site-nav {
@@ -86,13 +89,13 @@ a {
   background: none;
   border: none;
   font-family: var(--font-sans);
-  font-size: 0.82rem;
-  font-weight: 300;
-  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--text-muted);
   padding: 0 0 0.25rem;
-  border-bottom: 1px solid transparent;
+  border-bottom: 2px solid transparent;
   transition: color 0.2s ease, border-color 0.2s ease;
   cursor: pointer;
   display: inline-flex;
@@ -102,7 +105,7 @@ a {
 
 .nav-link:hover,
 .nav-link.active {
-  color: var(--text-parchment);
+  color: var(--accent-oxblood);
   border-bottom-color: var(--accent-gold);
 }
 
@@ -126,12 +129,13 @@ a {
   position: absolute;
   top: calc(100% + 0.65rem);
   left: 0;
-  min-width: 210px;
+  min-width: 215px;
   background: var(--bg-surface);
-  border: 1px solid var(--border-strong);
-  padding: 0.45rem 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 0.5rem 0;
   z-index: 120;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 14px 32px rgba(30, 58, 95, 0.12);
 }
 
 .nav-dropdown.open .nav-dropdown-menu {
@@ -140,26 +144,28 @@ a {
 
 .dropdown-item {
   display: block;
-  padding: 0.65rem 1.15rem;
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
+  padding: 0.65rem 1.2rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--text-muted);
-  border-left: 2px solid transparent;
+  border-left: 3px solid transparent;
   transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .dropdown-item:hover,
 .dropdown-item.active {
-  color: var(--text-parchment);
-  background: rgba(184, 155, 94, 0.09);
+  color: var(--accent-oxblood);
+  background: var(--bg-elevated);
   border-left-color: var(--accent-gold);
 }
 
 .menu-toggle {
   display: none;
   background: none;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
   padding: 0.5rem;
   cursor: pointer;
 }
@@ -167,9 +173,9 @@ a {
 .menu-toggle span {
   display: block;
   width: 22px;
-  height: 1px;
-  background: var(--text-parchment);
-  margin: 5px 0;
+  height: 2px;
+  background: var(--accent-oxblood);
+  margin: 4px 0;
 }
 
 /* Main Layout */
@@ -180,56 +186,63 @@ a {
 .hero {
   padding: 6.5rem 0 5.5rem;
   border-bottom: 1px solid var(--border-subtle);
-  background: radial-gradient(circle at top center, rgba(110, 33, 36, 0.22), transparent 65%);
+  background:
+    radial-gradient(circle at top center, rgba(201, 138, 46, 0.14), transparent 60%),
+    linear-gradient(180deg, #fffdf9 0%, #f5f0e6 100%);
   text-align: center;
 }
 
 .eyebrow {
   font-size: 0.78rem;
-  letter-spacing: 0.2em;
+  font-weight: 600;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--accent-gold);
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
 }
 
 h1, h2, h3, h4 {
   font-family: var(--font-serif);
-  font-weight: 500;
-  line-height: 1.18;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--accent-oxblood);
   margin-top: 0;
 }
 
 .hero h1 {
-  font-size: clamp(2.6rem, 5.5vw, 4.5rem);
+  font-size: clamp(2.4rem, 5vw, 4rem);
   max-width: 18ch;
-  margin: 0 auto 1.5rem;
+  margin: 0 auto 1.25rem;
 }
 
 .hero-lead {
   max-width: 60ch;
-  margin: 0 auto 2.5rem;
+  margin: 0 auto 2.25rem;
   color: var(--text-muted);
-  font-size: 1.05rem;
+  font-size: 1.08rem;
 }
 
 .scripture-quote {
-  max-width: 620px;
+  max-width: 640px;
   margin: 0 auto 2.75rem;
-  padding: 1.25rem 1.75rem;
-  border-top: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
+  padding: 1.35rem 1.85rem;
+  background: var(--bg-surface);
+  border-radius: var(--radius);
+  border-left: 4px solid var(--accent-gold);
+  box-shadow: var(--shadow-soft);
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   color: var(--text-parchment);
 }
 
 .scripture-quote cite {
   display: block;
-  margin-top: 0.5rem;
+  margin-top: 0.55rem;
   font-style: normal;
   font-family: var(--font-sans);
-  font-size: 0.75rem;
+  font-size: 0.76rem;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--accent-gold);
@@ -245,18 +258,24 @@ h1, h2, h3, h4 {
 .btn {
   display: inline-block;
   padding: 0.85rem 1.75rem;
-  font-size: 0.8rem;
-  letter-spacing: 0.12em;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  border: 1px solid var(--accent-gold);
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  border-radius: 999px;
+  border: 2px solid var(--accent-oxblood);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
   cursor: pointer;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
 }
 
 .btn-primary {
   background-color: var(--accent-oxblood);
   border-color: var(--accent-oxblood);
-  color: var(--text-parchment);
+  color: #ffffff;
 }
 
 .btn-primary:hover {
@@ -265,12 +284,12 @@ h1, h2, h3, h4 {
 }
 
 .btn-outline {
-  background: transparent;
-  color: var(--text-parchment);
+  background: var(--bg-surface);
+  color: var(--accent-oxblood);
 }
 
 .btn-outline:hover {
-  background: rgba(184, 155, 94, 0.12);
+  background: var(--bg-elevated);
 }
 
 .section-actions {
@@ -280,11 +299,12 @@ h1, h2, h3, h4 {
 .back-link {
   display: inline-block;
   font-size: 0.8rem;
-  letter-spacing: 0.12em;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--accent-gold);
+  color: var(--accent-oxblood);
   margin-bottom: 1.5rem;
-  border-bottom: 1px solid transparent;
+  border-bottom: 2px solid transparent;
 }
 
 .back-link:hover {
@@ -303,7 +323,7 @@ h1, h2, h3, h4 {
 }
 
 .section-header h2 {
-  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
   margin-bottom: 0.75rem;
 }
 
@@ -313,10 +333,10 @@ h1, h2, h3, h4 {
 }
 
 .subsection-title {
-  font-size: 1.85rem;
+  font-size: 1.7rem;
   margin: 0 0 1.25rem;
   padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 2px solid var(--bg-elevated);
 }
 
 .spacer-top {
@@ -339,14 +359,23 @@ h1, h2, h3, h4 {
 .card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
   padding: 2rem;
+  box-shadow: var(--shadow-soft);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(30, 58, 95, 0.09);
 }
 
 .card-meta {
   font-size: 0.75rem;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--accent-gold);
@@ -354,7 +383,7 @@ h1, h2, h3, h4 {
 }
 
 .card h3 {
-  font-size: 1.6rem;
+  font-size: 1.5rem;
   margin-bottom: 0.75rem;
 }
 
@@ -365,10 +394,11 @@ h1, h2, h3, h4 {
 
 .card-link {
   font-size: 0.8rem;
-  letter-spacing: 0.1em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent-gold);
-  border-bottom: 1px solid var(--border-strong);
+  color: var(--accent-oxblood);
+  border-bottom: 2px solid var(--accent-gold);
   align-self: flex-start;
   padding-bottom: 0.2rem;
 }
@@ -377,19 +407,22 @@ h1, h2, h3, h4 {
 .banking-panel {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
   padding: 2.25rem;
+  box-shadow: var(--shadow-soft);
 }
 
 .banking-note {
   margin-top: 1.25rem;
   padding: 1rem 1.25rem;
   background: var(--bg-elevated);
-  border-left: 2px solid var(--accent-gold);
-  color: var(--text-muted);
+  border-radius: 6px;
+  border-left: 4px solid var(--accent-gold);
+  color: var(--text-parchment);
   font-size: 0.92rem;
 }
 
-/* List Rows (for All Sermons & All Books) */
+/* List Rows */
 .list-stack {
   display: flex;
   flex-direction: column;
@@ -399,7 +432,9 @@ h1, h2, h3, h4 {
 .list-row {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
   padding: 1.5rem 2rem;
+  box-shadow: var(--shadow-soft);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -407,7 +442,7 @@ h1, h2, h3, h4 {
 }
 
 .list-row-content h3 {
-  font-size: 1.45rem;
+  font-size: 1.4rem;
   margin: 0 0 0.35rem;
 }
 
@@ -419,6 +454,7 @@ h1, h2, h3, h4 {
 
 .list-row-meta {
   font-size: 0.75rem;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--accent-gold);
@@ -440,31 +476,38 @@ h1, h2, h3, h4 {
 }
 
 .book-cover-card {
-  background: linear-gradient(160deg, var(--bg-elevated), #120d0d);
-  border: 1px solid var(--border-strong);
+  background: linear-gradient(155deg, #1e3a5f 0%, #2b507d 100%);
+  border-radius: var(--radius);
   padding: 3rem 2rem;
   text-align: center;
   aspect-ratio: 3 / 4;
+  color: #ffffff;
+  box-shadow: 0 16px 36px rgba(30, 58, 95, 0.22);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 
 .book-cover-card .cover-ornament {
-  color: var(--accent-gold);
-  font-size: 1.5rem;
+  color: #f4d28b;
+  font-size: 1.6rem;
+}
+
+.book-cover-card .card-meta {
+  color: #f4d28b;
 }
 
 .book-cover-card h2 {
-  font-size: 2rem;
+  color: #ffffff;
+  font-size: 1.9rem;
   margin: 1rem 0;
 }
 
 .book-cover-card .cover-author {
   font-size: 0.85rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .meta-table {
@@ -487,9 +530,9 @@ h1, h2, h3, h4 {
 
 .meta-table th {
   width: 190px;
-  color: var(--accent-gold);
-  font-weight: 400;
-  letter-spacing: 0.08em;
+  color: var(--accent-oxblood);
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   font-size: 0.78rem;
 }
@@ -503,7 +546,7 @@ h1, h2, h3, h4 {
 }
 
 .theme-list li {
-  padding-left: 1.25rem;
+  padding-left: 1.35rem;
   position: relative;
   color: var(--text-muted);
 }
@@ -513,19 +556,22 @@ h1, h2, h3, h4 {
   position: absolute;
   left: 0;
   color: var(--accent-gold);
-  font-size: 0.85rem;
+  font-weight: 700;
+  font-size: 0.9rem;
 }
 
 /* Conference Banner */
 .conference-banner {
-  background: radial-gradient(circle at top center, rgba(110, 33, 36, 0.3), transparent 70%);
+  background:
+    radial-gradient(circle at top center, rgba(201, 138, 46, 0.18), transparent 65%),
+    linear-gradient(180deg, #fffdf9 0%, #f1ede4 100%);
   border-bottom: 1px solid var(--border-subtle);
   padding: 5.5rem 0 4.5rem;
   text-align: center;
 }
 
 .conference-banner h1 {
-  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-size: clamp(2.3rem, 4.8vw, 3.8rem);
   margin: 0 auto 1rem;
   max-width: 18ch;
 }
@@ -542,7 +588,9 @@ h1, h2, h3, h4 {
   max-width: 680px;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
   padding: 2.25rem;
+  box-shadow: var(--shadow-soft);
 }
 
 .form-field {
@@ -552,9 +600,10 @@ h1, h2, h3, h4 {
 .form-field label {
   display: block;
   font-size: 0.78rem;
-  letter-spacing: 0.12em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent-gold);
+  color: var(--accent-oxblood);
   margin-bottom: 0.45rem;
 }
 
@@ -562,8 +611,9 @@ h1, h2, h3, h4 {
 .form-field select,
 .form-field textarea {
   width: 100%;
-  background: var(--bg-obsidian);
-  border: 1px solid var(--border-subtle);
+  background: #faf8f4;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
   color: var(--text-parchment);
   padding: 0.8rem 1rem;
   font-family: var(--font-sans);
@@ -575,18 +625,21 @@ h1, h2, h3, h4 {
 .form-field textarea:focus {
   outline: none;
   border-color: var(--accent-gold);
+  box-shadow: 0 0 0 3px rgba(201, 138, 46, 0.16);
 }
 
 .form-status {
   margin-top: 1rem;
   font-size: 0.9rem;
-  color: var(--accent-gold);
+  color: var(--accent-oxblood);
+  font-weight: 500;
 }
 
 /* Footer */
 .site-footer {
-  padding: 3rem 0;
-  background: var(--bg-surface);
+  padding: 3.5rem 0;
+  background: var(--accent-oxblood);
+  color: #ffffff;
 }
 
 .footer-inner {
@@ -597,14 +650,16 @@ h1, h2, h3, h4 {
 
 .footer-title {
   font-family: var(--font-serif);
-  font-size: 1.35rem;
+  font-size: 1.4rem;
+  font-weight: 600;
   margin: 0;
+  color: #ffffff;
 }
 
 .footer-sub {
   margin: 0.25rem 0 0;
-  color: var(--text-muted);
-  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.92rem;
 }
 
 .footer-links {
@@ -612,20 +667,21 @@ h1, h2, h3, h4 {
   flex-wrap: wrap;
   gap: 1.25rem;
   font-size: 0.82rem;
-  letter-spacing: 0.08em;
+  font-weight: 500;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .footer-links a:hover {
-  color: var(--accent-gold);
+  color: #f4d28b;
 }
 
 .footer-copy {
   margin: 0.5rem 0 0;
   font-size: 0.8rem;
-  color: var(--text-muted);
-  border-top: 1px solid var(--border-subtle);
+  color: rgba(255, 255, 255, 0.72);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
   padding-top: 1.25rem;
 }
 
@@ -658,6 +714,7 @@ h1, h2, h3, h4 {
     border-bottom: 1px solid var(--border-subtle);
     padding: 1.5rem 1.25rem;
     gap: 1.15rem;
+    box-shadow: 0 12px 24px rgba(30, 58, 95, 0.08);
   }
 
   .site-nav.open {
@@ -671,10 +728,11 @@ h1, h2, h3, h4 {
   .nav-dropdown-menu {
     position: static;
     box-shadow: none;
-    border-left: 1px solid var(--border-strong);
+    border-left: 2px solid var(--accent-gold);
     border-top: none;
     border-right: none;
     border-bottom: none;
+    border-radius: 0;
     margin-top: 0.5rem;
     padding-left: 0.5rem;
   }
