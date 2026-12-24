@@ -39,10 +39,32 @@
           </div>
         </div>
 
-        <a href="#sermons" class="nav-link" data-route="sermons">Sermons &amp; Books</a>
-        <a href="#conference" class="nav-link" data-route="conference">Conference</a>
+        <div class="nav-dropdown" id="resourcesDropdown">
+          <button type="button" class="nav-link nav-dropdown-toggle" data-route="resources" aria-expanded="false" aria-controls="resourcesMenu">
+            Resources <span class="caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="nav-dropdown-menu" id="resourcesMenu" role="menu">
+            <a href="#all-sermons" class="dropdown-item" data-route="all-sermons" role="menuitem">Sermons</a>
+            <a href="#all-books" class="dropdown-item" data-route="all-books" role="menuitem">Books</a>
+            <a href="#campaigns" class="dropdown-item" data-route="campaigns" role="menuitem">Campaigns</a>
+            <a href="#projects" class="dropdown-item" data-route="projects" role="menuitem">Projects</a>
+            <a href="#blog" class="dropdown-item" data-route="blog" role="menuitem">Blog</a>
+          </div>
+        </div>
+
+        <div class="nav-dropdown" id="eventsDropdown">
+          <button type="button" class="nav-link nav-dropdown-toggle" data-route="events" aria-expanded="false" aria-controls="eventsMenu">
+            Events <span class="caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="nav-dropdown-menu" id="eventsMenu" role="menu">
+            <a href="#conference" class="dropdown-item" data-route="conference" role="menuitem">Conference</a>
+            <a href="#outreaches" class="dropdown-item" data-route="outreaches" role="menuitem">Outreaches</a>
+          </div>
+        </div>
+
         <a href="#contact" class="nav-link" data-route="contact">Visit / Contact</a>
       </nav>
+
     </div>
   </header>
 
