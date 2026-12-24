@@ -37,9 +37,9 @@
       <section class="hero">
         <div class="container">
           <div class="eyebrow">${data.tagline}</div>
-          <h1>A Quiet, Steadfast Witness to Christ</h1>
+          <h1>A Warm Home for Faith, Hope &amp; Living Witness</h1>
           <p class="hero-lead">
-            ${data.churchName} gathers believers around scripture, solemn worship, and the enduring testimony of Jesus Christ.
+            ${data.churchName} welcomes families, youth, and seekers into Scripture-rooted teaching, joyful community, and unshakeable hope in Jesus Christ.
           </p>
           <blockquote class="scripture-quote">
             “And they overcame him by the blood of the Lamb, and by the word of their testimony.”
@@ -56,8 +56,8 @@
         <div class="container">
           <div class="section-header">
             <div class="eyebrow">Our Foundation</div>
-            <h2>Built on Witness, Not Spectacle</h2>
-            <p>A deliberate return to reverent gathering, biblical clarity, and enduring faith.</p>
+            <h2>Rooted in Grace, Truth &amp; Belonging</h2>
+            <p>A welcoming church family where every generation can grow in Scripture, prayer, and everyday courage.</p>
           </div>
           <div class="grid grid-3">${pillarsHtml}</div>
         </div>
