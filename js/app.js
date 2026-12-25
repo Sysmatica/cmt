@@ -125,18 +125,24 @@
           </div>
           <div class="grid grid-2">
             <article class="card"><div>
-              <div class="card-meta">Mission</div>
+              <div class="card-meta">Vision</div>
                 <h3>Sound Doctrine &amp; Prayer</h3>
                 <p>We devote our gatherings to the preaching of scripture, earnest intercession, and the maturing of believers.</p>
               </div>
               <a href="#campaigns" class="card-link">See Our Campaigns</a>
             </article>
             <article class="card"><div>
-              <div class="card-meta">Leadership</div>
-                <h3>Prophet Elias Lechesa</h3>
-                <p>Founder of Christ Martyrs Testimony, headquartered in Sasolburg, Free State, with regional assemblies across South Africa.</p>
+              <div class="card-meta">Mision</div>
+                <h3>Sound Doctrine &amp; Prayer</h3>
+                <p>We devote our gatherings to the preaching of scripture, earnest intercession, and the maturing of believers.</p>
+                <h4>Mandate</h4>
+                  <ul>
+                    <li>To see every believer growing in the knowledge of God.</li>
+                    <li>To equip the saints for the work of the ministry</li>
+                    <li>To make desciples of all nations, teaching them to observe all that Christ has taught us.</li>
+                  </ul>
               </div>
-              <a href="#ministries" class="card-link">Explore Ministries</a>
+              <a href="#campaigns" class="card-link">See Our Campaigns</a>
             </article>
           </div>
 
@@ -156,7 +162,7 @@
               <a href="#ministries" class="card-link">Explore Ministries</a>
             </article>
           </div>
-          
+
         </div>
       </section>
       
