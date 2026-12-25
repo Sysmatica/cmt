@@ -22,10 +22,7 @@
   }
 
   function stopSlider() {
-    if (sliderTimer) {
-      clearInterval(sliderTimer);
-      sliderTimer = null;
-    }
+    if (sliderTimer) { clearInterval(sliderTimer); sliderTimer = null; }
   }
 
   function initHeroSlider() {
@@ -39,54 +36,36 @@
     if (slides.length <= 1) return;
 
     let current = 0;
-
     function goTo(index) {
       current = (index + slides.length) % slides.length;
       slides.forEach((s, i) => s.classList.toggle("active", i === current));
       dots.forEach((d, i) => d.classList.toggle("active", i === current));
     }
-
-    function startAuto() {
-      stopSlider();
-      sliderTimer = setInterval(() => goTo(current + 1), 6500);
-    }
-
+    function startAuto() { stopSlider(); sliderTimer = setInterval(() => goTo(current + 1), 6500); }
     if (prevBtn) prevBtn.addEventListener("click", () => { goTo(current - 1); startAuto(); });
     if (nextBtn) nextBtn.addEventListener("click", () => { goTo(current + 1); startAuto(); });
     dots.forEach((dot, i) => dot.addEventListener("click", () => { goTo(i); startAuto(); }));
-
     startAuto();
   }
 
   function renderHome() {
-    const slidesHtml = data.heroSlides
-      .map(
-        (s, i) => `
-        <div class="hero-slide ${i === 0 ? "active" : ""}">
-          <div class="hero-slide-bg" style="background-image: url('${s.image}');"></div>
-          <div class="hero-slide-overlay"></div>
-          <div class="hero-slide-content">
-            <div class="eyebrow">${s.eyebrow}</div>
-            <h1>${s.title}</h1>
-            <p>${s.subtitle}</p>
-            <div class="btn-group">
-              <a href="${s.ctaHref}" class="btn btn-primary">${s.ctaText}</a>
-              ${s.secondaryText ? `<a href="${s.secondaryHref}" class="btn btn-outline">${s.secondaryText}</a>` : ""}
-            </div>
+    const slidesHtml = data.heroSlides.map((s, i) => `
+      <div class="hero-slide ${i === 0 ? "active" : ""}">
+        <div class="hero-slide-bg" style="background-image: url('${s.image}');"></div>
+        <div class="hero-slide-overlay"></div>
+        <div class="hero-slide-content">
+          <div class="eyebrow">${s.eyebrow}</div>
+          <h1>${s.title}</h1>
+          <p>${s.subtitle}</p>
+          <div class="btn-group">
+            <a href="${s.ctaHref}" class="btn btn-primary">${s.ctaText}</a>
+            ${s.secondaryText ? `<a href="${s.secondaryHref}" class="btn btn-outline">${s.secondaryText}</a>` : ""}
           </div>
-        </div>`
-      )
-      .join("");
+        </div>
+      </div>`).join("");
 
-    const dotsHtml = data.heroSlides
-      .map(
-        (_, i) => `<button type="button" class="slider-dot ${i === 0 ? "active" : ""}" aria-label="Go to slide ${i + 1}"></button>`
-      )
-      .join("");
-
-    const pillarsHtml = data.pillars
-      .map((p) => `<article class="card"><div><div class="card-meta">${p.label}</div><h3>${p.title}</h3><p>${p.body}</p></div></article>`)
-      .join("");
+    const dotsHtml = data.heroSlides.map((_, i) => `<button type="button" class="slider-dot ${i === 0 ? "active" : ""}" aria-label="Go to slide ${i + 1}"></button>`).join("");
+    const pillarsHtml = data.pillars.map((p) => `<article class="card"><div><div class="card-meta">${p.label}</div><h3>${p.title}</h3><p>${p.body}</p></div></article>`).join("");
 
     return `
       <section class="hero-slider" id="heroSlider" aria-label="Featured Highlights">
@@ -95,77 +74,119 @@
         <button type="button" class="slider-arrow slider-next" aria-label="Next slide">&#8250;</button>
         <div class="slider-dots">${dotsHtml}</div>
       </section>
-
       <section class="hero-quote-strip">
         <div class="container">
-          <blockquote class="scripture-quote">
-            “And they overcame him by the blood of the Lamb, and by the word of their testimony.”
-            <cite>Revelation 12:11</cite>
-          </blockquote>
+          <blockquote class="scripture-quote">“And they overcame him by the blood of the Lamb, and by the word of their testimony.”<cite>Revelation 12:11</cite></blockquote>
         </div>
       </section>
-
       <section class="section">
         <div class="container">
           <div class="section-header"><div class="eyebrow">Our Foundation</div><h2>Rooted in Grace, Truth &amp; Belonging</h2><p>A welcoming church family where every generation can grow in Scripture, prayer, and everyday courage.</p></div>
           <div class="grid grid-3">${pillarsHtml}</div>
         </div>
+      </section>
+      <section class="section" style="background: #fffdf9;">
+        <div class="container">
+          <div class="section-header-row">
+            <div class="section-header">
+              <div class="eyebrow">Ministries</div>
+              <h2>Growing Together in Every Season</h2>
+              <p>Warm, Scripture-rooted spaces for children, couples, and young adults.</p>
+            </div>
+            <a href="#ministries" class="btn btn-outline">Show All Ministries</a>
+          </div>
+          <div class="grid grid-3">
+            ${(data.homeMinistriesFeatured || ["kids-church", "married-couples", "youth-ministry"])
+              .map((id) => data.ministries.find((m) => m.id === id))
+              .filter(Boolean)
+              .map((m) => `
+                <article class="media-card">
+                  <a href="#ministry-details?id=${encodeURIComponent(m.id)}" class="media-card-img-wrap">
+                    <img src="${m.image || "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1200&q=80"}" alt="${m.name}" loading="lazy" />
+                  </a>
+                  <div class="media-card-body">
+                    <div>
+                      <div class="media-card-meta">${m.category}</div>
+                      <h3><a href="#ministry-details?id=${encodeURIComponent(m.id)}">${m.name}</a></h3>
+                      <p>${m.summary}</p>
+                    </div>
+                    <div class="media-card-actions">
+                      <a href="#ministry-details?id=${encodeURIComponent(m.id)}" class="btn btn-primary btn-sm">Explore ${m.name}</a>
+                    </div>
+                  </div>
+                </article>
+              `).join("")}
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div class="eyebrow">Leadership</div>
+            <h2>${(data.leaders && data.leaders.heading) || "Our Leaders"}</h2>
+            <p>${(data.leaders && data.leaders.subheading) || "Shepherding the flock with reverence, humility, and sound doctrine."}</p>
+          </div>
+          <article class="leaders-showcase">
+            <div class="leaders-photo-wrap">
+              <img src="${(data.leaders && data.leaders.coupleImage) || "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1200&q=80"}" alt="Pastor and wife placeholder" loading="lazy" />
+              <div class="leaders-photo-caption">${(data.leaders && data.leaders.coupleCaption) || "Pastor & Wife — Placeholder photo"}</div>
+            </div>
+            <div class="leaders-body">
+              <div class="card-meta">Pastoral &amp; Elder Oversight</div>
+              <h3>Christ Martyrs Testimony Leadership</h3>
+              <p>${(data.leaders && data.leaders.brief) || ""}</p>
+              <div class="btn-group" style="justify-content:flex-start;">
+                <a href="#about" class="btn btn-primary">Learn More About Our Leaders</a>
+              </div>
+            </div>
+          </article>
+        </div>
       </section>`;
   }
 
   function renderAbout() {
+    const leaders = data.leaders || {};
+    const faith = data.statementOfFaith || { heading: "Statement of Faith", intro: "", articles: [] };
+    const leaderParas = (leaders.details || []).map((line) => `<p>${line}</p>`).join("");
+    const faithCards = (faith.articles || []).map((a) => `<article class="card"><div><div class="card-meta">Confession</div><h3>${a.title}</h3><p>${a.summary}</p></div></article>`).join("");
     return `
       <section class="section">
         <div class="container">
           <div class="section-header">
             <div class="eyebrow">Our Church</div>
             <h2>Christ Martyrs Testimony</h2>
-            <p>Our name reflects a solemn conviction: the church exists to bear faithful witness to Jesus Christ in word, doctrine, and daily conduct.
-            </p>
+            <p>Our name reflects a solemn conviction: the church exists to bear faithful witness to Jesus Christ in word, doctrine, and daily conduct.</p>
           </div>
           <div class="grid grid-2">
-            <article class="card"><div>
-              <div class="card-meta">Vision</div>
-                <h3>Sound Doctrine &amp; Prayer</h3>
-                <p>We devote our gatherings to the preaching of scripture, earnest intercession, and the maturing of believers.</p>
-              </div>
-              <a href="#campaigns" class="card-link">See Our Campaigns</a>
+            <article class="card">
+              <div><div class="card-meta">Mission</div><h3>Sound Doctrine &amp; Prayer</h3><p>We devote our gatherings to the preaching of scripture, earnest intercession, and the maturing of believers.</p></div>
+              <a href="#branches" class="card-link">View Our Branches</a>
             </article>
-            <article class="card"><div>
-              <div class="card-meta">Mision</div>
-                <h3>Sound Doctrine &amp; Prayer</h3>
-                <p>We devote our gatherings to the preaching of scripture, earnest intercession, and the maturing of believers.</p>
-                <h4>Mandate</h4>
-                  <ul>
-                    <li>To see every believer growing in the knowledge of God.</li>
-                    <li>To equip the saints for the work of the ministry</li>
-                    <li>To make desciples of all nations, teaching them to observe all that Christ has taught us.</li>
-                  </ul>
-              </div>
-              <a href="#campaigns" class="card-link">See Our Campaigns</a>
+            <article class="card">
+              <div><div class="card-meta">Assemblies</div><h3>Regional Witness</h3><p>Headquartered in Sasolburg, Free State, with assemblies and outreach teams serving communities across South Africa.</p></div>
+              <a href="#ministries" class="card-link">Explore Ministries</a>
             </article>
           </div>
 
-          <div class="header">
-            <h2>Church Leadership</h2>
-            <p>The church is led by Pastor Elias Lechesa, who is a born again believer and grew up in the city of Bloemfontein. Elias was born again in January 2005 in the main auditorium of Christian Revival Church, Bloemfontein branch. It was from there that he learnt how to how walk in Christ and was descipled through teachings from the church.
-            </p>
-          </div>
-          <div class="header">
-            <h2>Our Statement of Faith</h2>
-            <p>As a church, we have a public declaration and statement of our faith:
-                <ul>
-                  <li>We believe in the Trinity, one God manifested in three Persons - Father, Son and Holy Ghost.</li>
-                  <li>We believe in the bible, and that the teachings of scripture are final authority over us.</li>
-                  <li>We believe that Jesus, the Son of God, came in the flesh and was crucified, buried and rose again to live according to the scriptures.</li>
-                </ul>
-            </p>
-          </div>
+          <h3 class="subsection-title spacer-top">${leaders.heading || "Our Leaders"}</h3>
+          <article class="leaders-showcase">
+            <div class="leaders-photo-wrap">
+              <img src="${leaders.coupleImage || "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1200&q=80"}" alt="Pastor and wife placeholder" loading="lazy" />
+              <div class="leaders-photo-caption">${leaders.coupleCaption || "Pastor & Wife — Placeholder photo"}</div>
+            </div>
+            <div class="leaders-body">
+              <div class="card-meta">Leadership Details</div>
+              <h3>Prophet Elias Lechesa &amp; Oversight Team</h3>
+              <p>${leaders.brief || ""}</p>
+              ${leaderParas}
+            </div>
+          </article>
 
+          <h3 class="subsection-title spacer-top">${faith.heading}</h3>
+          <p style="color:var(--text-muted);margin-bottom:1.25rem;">${faith.intro}</p>
+          <div class="faith-grid">${faithCards}</div>
         </div>
-      </section>
-      
-      `;
+      </section>`;
   }
 
   function renderMinistries() {
@@ -197,8 +218,67 @@
   }
 
   function renderAllSermons() {
-    const rows = data.sermons.map((s) => `<article class="list-row"><div class="list-row-content"><div class="list-row-meta">${s.series} &middot; ${s.date} &middot; ${s.duration}</div><h3>${s.title}</h3><p>${s.description}</p></div><div class="list-row-actions"><a href="#contact?topic=${encodeURIComponent("Sermon Request: " + s.title)}" class="btn btn-outline">Request Audio</a></div></article>`).join("");
-    return `<section class="section"><div class="container"><div class="section-header"><div class="eyebrow">Resources &bull; Sermons</div><h2>All Sermons</h2><p>Complete list of recorded teachings from Christ Martyrs Testimony.</p></div><div class="list-stack">${rows}</div></div></section>`;
+    const cards = data.sermons.map((s) => `
+      <article class="media-card">
+        <a href="#sermon-details?id=${encodeURIComponent(s.id)}" class="media-card-img-wrap sermon-card-media">
+          <img src="${s.image || "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1200&q=80"}" alt="${s.title}" loading="lazy" />
+        </a>
+        <div class="media-card-body">
+          <div>
+            <div class="media-card-meta">${s.series} &middot; ${s.date} &middot; ${s.duration}</div>
+            <h3><a href="#sermon-details?id=${encodeURIComponent(s.id)}">${s.title}</a></h3>
+            <p><strong>Preacher:</strong> ${s.speaker}</p>
+            <p>${s.description}</p>
+          </div>
+          <div class="media-card-actions">
+            <a href="#sermon-details?id=${encodeURIComponent(s.id)}" class="btn btn-primary btn-sm">Open Sermon &amp; Notes</a>
+            <a href="#contact?topic=${encodeURIComponent("Sermon Request: " + s.title)}" class="btn btn-outline btn-sm">Request Audio</a>
+          </div>
+        </div>
+      </article>`).join("");
+
+    return `
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div class="eyebrow">Resources &bull; Sermons</div>
+            <h2>All Sermons</h2>
+            <p>Select any sermon to open the message details, preacher, date, and sermon notes.</p>
+          </div>
+          <div class="grid grid-3">${cards}</div>
+        </div>
+      </section>`;
+  }
+
+  function renderSermonDetails(id) {
+    const s = data.sermons.find((item) => item.id === id) || data.sermons[0];
+    const notesHtml = (s.notes || []).map((n) => `<li>${n}</li>`).join("");
+    return `
+      <section class="section">
+        <div class="container">
+          <a href="#all-sermons" class="back-link">&larr; Back to All Sermons</a>
+          <article class="article-detail">
+            <img src="${s.image || "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1200&q=80"}" alt="${s.title}" class="article-hero-img" />
+            <div class="eyebrow">${s.series} &middot; ${s.date}</div>
+            <h1>${s.title}</h1>
+            <p class="article-subtitle">${s.description}</p>
+            <table class="meta-table">
+              <tbody>
+                <tr><th>Message Title</th><td>${s.title}</td></tr>
+                <tr><th>Date</th><td>${s.date}</td></tr>
+                <tr><th>Preacher</th><td>${s.speaker}</td></tr>
+                <tr><th>Duration</th><td>${s.duration}</td></tr>
+              </tbody>
+            </table>
+            <h3 class="subsection-title">Sermon Notes</h3>
+            <ul class="theme-list">${notesHtml}</ul>
+            <div class="btn-group" style="justify-content:flex-start;">
+              <a href="#contact?topic=${encodeURIComponent("Sermon Audio Request: " + s.title)}" class="btn btn-primary">Request Audio</a>
+              <a href="#all-sermons" class="btn btn-outline">All Sermons</a>
+            </div>
+          </article>
+        </div>
+      </section>`;
   }
 
   function renderAllBooks() {
@@ -217,19 +297,353 @@
     return `<section class="section"><div class="container"><div class="section-header"><div class="eyebrow">Resources &bull; Campaigns</div><h2>Church Campaigns</h2><p>Focused seasons of prayer, Scripture renewal, and community impact across all assemblies.</p></div><div class="grid grid-2">${cards}</div></div></section>`;
   }
 
+  /* --- PROJECTS --- */
   function renderProjects() {
-    const cards = data.projects.map((p) => `<article class="card"><div><div class="card-meta">${p.status} &middot; ${p.location}</div><h3>${p.title}</h3><p>${p.summary}</p><p>${p.details}</p></div><a href="#partnership" class="card-link">Support This Project</a></article>`).join("");
-    return `<section class="section"><div class="container"><div class="section-header"><div class="eyebrow">Resources &bull; Projects</div><h2>Ministry Projects</h2><p>Building facilities and outreach initiatives that serve families and communities for years to come.</p></div><div class="grid grid-2">${cards}</div></div></section>`;
+    const cards = data.projects.map((p) => {
+      const sponsorHref = `#partnership?ref=${encodeURIComponent("PROJECT - " + p.title)}`;
+      const inquiryHref = `#contact?topic=${encodeURIComponent("Sponsor / Partner Project: " + p.title)}`;
+      return `
+        <article class="media-card">
+          <a href="#project-details?id=${encodeURIComponent(p.id)}" class="media-card-img-wrap">
+            <img src="${p.image}" alt="${p.title}" loading="lazy" />
+          </a>
+          <div class="media-card-body">
+            <div>
+              <div class="media-card-meta">${p.status} &middot; ${p.location}</div>
+              <h3><a href="#project-details?id=${encodeURIComponent(p.id)}">${p.title}</a></h3>
+              <p>${p.summary}</p>
+              <div class="media-meta-facts">
+                <div><strong>Start Date</strong>${p.startDate}</div>
+                <div><strong>Expected Completion</strong>${p.expectedCompletion}</div>
+              </div>
+            </div>
+            <div class="media-card-actions">
+              <a href="#project-details?id=${encodeURIComponent(p.id)}" class="btn btn-primary btn-sm">View More</a>
+              <a href="${sponsorHref}" class="btn btn-gold btn-sm">Partner &amp; Sponsor</a>
+              <a href="${inquiryHref}" class="btn btn-outline btn-sm">Give / Support</a>
+            </div>
+          </div>
+        </article>`;
+    }).join("");
+
+    return `
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div class="eyebrow">Resources &bull; Projects</div>
+            <h2>Ministry Projects</h2>
+            <p>Building sanctuaries, Scripture distribution, and teaching infrastructure that serve the Kingdom of God for generations.</p>
+          </div>
+          <div class="grid grid-3">${cards}</div>
+          <div class="sponsor-callout">
+            <div>
+              <div class="eyebrow" style="margin-bottom:0.35rem;">Kingdom Stewardship</div>
+              <h3 style="margin:0 0 0.35rem;">Sponsor a Project in Full or in Part</h3>
+              <p style="margin:0;color:var(--text-muted);">View official banking details or confirm your project pledge with our ministry office.</p>
+            </div>
+            <div class="btn-group">
+              <a href="#partnership" class="btn btn-primary">Banking &amp; Partnership</a>
+              <a href="#contact?topic=${encodeURIComponent("Project Sponsorship Inquiry")}" class="btn btn-outline">Contact Office</a>
+            </div>
+          </div>
+        </div>
+      </section>`;
   }
 
-  function renderBlog() {
-    const rows = data.blog.map((post) => `<article class="list-row"><div class="list-row-content"><div class="list-row-meta">${post.category} &middot; ${post.date} &middot; ${post.author}</div><h3>${post.title}</h3><p>${post.summary}</p></div><div class="list-row-actions"><a href="#contact?topic=${encodeURIComponent("Blog Feedback: " + post.title)}" class="btn btn-outline">Respond / Inquire</a></div></article>`).join("");
-    return `<section class="section"><div class="container"><div class="section-header"><div class="eyebrow">Resources &bull; Blog</div><h2>Articles &amp; Reflections</h2><p>Short, practical encouragement on Scripture, family life, prayer, and everyday faith.</p></div><div class="list-stack">${rows}</div></div></section>`;
+  function renderProjectDetails(id) {
+    const p = data.projects.find((item) => item.id === id) || data.projects[0];
+    const galleryHtml = (p.gallery && p.gallery.length)
+      ? `<h3 class="subsection-title">Site &amp; Progress Gallery</h3><div class="gallery-strip">${p.gallery.map((src) => `<img src="${src}" alt="${p.title} gallery photo" loading="lazy" />`).join("")}</div>`
+      : "";
+    const milestonesHtml = (p.milestones && p.milestones.length)
+      ? `<h3 class="subsection-title">Key Phases &amp; Milestones</h3><ul class="theme-list">${p.milestones.map((m) => `<li>${m}</li>`).join("")}</ul>`
+      : "";
+
+    return `
+      <section class="section">
+        <div class="container">
+          <a href="#projects" class="back-link">&larr; Back to All Projects</a>
+          <article class="article-detail">
+            <img src="${p.image}" alt="${p.title}" class="article-hero-img" />
+            <div class="eyebrow">${p.status} &middot; ${p.location}</div>
+            <h1>${p.title}</h1>
+            <p class="article-subtitle">${p.summary}</p>
+
+            <table class="meta-table">
+              <tbody>
+                <tr><th>Location</th><td>${p.location}</td></tr>
+                <tr><th>Start Date</th><td>${p.startDate}</td></tr>
+                <tr><th>Expected Completion</th><td>${p.expectedCompletion}</td></tr>
+                <tr><th>Purpose</th><td>${p.purpose}</td></tr>
+                <tr><th>Kingdom Impact</th><td>${p.kingdomImpact}</td></tr>
+              </tbody>
+            </table>
+
+            ${milestonesHtml}
+            ${galleryHtml}
+
+            <div class="sponsor-callout">
+              <div>
+                <div class="card-meta" style="margin-bottom:0.25rem;">Partner With This Project</div>
+                <h3 style="margin:0 0 0.25rem;">Give, Sponsor, or Stand in Prayer</h3>
+                <p style="margin:0;color:var(--text-muted);">Use reference <strong>PROJECT - ${p.title}</strong> when giving.</p>
+              </div>
+              <div class="btn-group">
+                <a href="#partnership" class="btn btn-gold">Partner &amp; Give</a>
+                <a href="#contact?topic=${encodeURIComponent("Sponsor Project: " + p.title)}" class="btn btn-primary">Sponsor / Pledge</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>`;
   }
 
+  /* --- OUTREACHES (SOCIAL-MEDIA SHOWCASE) --- */
   function renderOutreaches() {
-    const cards = data.outreaches.map((o) => `<article class="card"><div><div class="card-meta">${o.category}</div><h3>${o.title}</h3><p>${o.summary}</p><p><strong>${o.schedule}</strong><br />${o.location}</p></div><a href="#contact?topic=${encodeURIComponent("Outreach Volunteer: " + o.title)}" class="card-link">Join an Outreach</a></article>`).join("");
-    return `<section class="section"><div class="container"><div class="section-header"><div class="eyebrow">Events &bull; Outreaches</div><h2>Community Outreaches</h2><p>Taking the hope, compassion, and good news of Jesus Christ beyond the church walls.</p></div><div class="grid grid-2">${cards}</div></div></section>`;
+    const featured = data.outreaches.find((o) => o.featured) || data.outreaches[0];
+    const others = data.outreaches.filter((o) => o.id !== featured.id);
+
+    const othersHtml = others.map((o) => {
+      const sponsorHref = `#contact?topic=${encodeURIComponent("Sponsor Outreach: " + o.title)}`;
+      return `
+        <article class="media-card">
+          <a href="#outreach-details?id=${encodeURIComponent(o.id)}" class="media-card-img-wrap">
+            <img src="${o.image}" alt="${o.title}" loading="lazy" />
+          </a>
+          <div class="media-card-body">
+            <div>
+              <div class="media-card-meta">${o.category} &middot; ${o.status}</div>
+              <h3><a href="#outreach-details?id=${encodeURIComponent(o.id)}">${o.title}</a></h3>
+              <div class="impact-pill">${o.impact}</div>
+              <p>${o.summary}</p>
+              <div class="media-meta-facts">
+                <div><strong>Where Held</strong>${o.location}</div>
+                <div><strong>Schedule / History</strong>${o.whenHeld}</div>
+              </div>
+            </div>
+            <div class="media-card-actions">
+              <a href="#outreach-details?id=${encodeURIComponent(o.id)}" class="btn btn-primary btn-sm">View Outreach</a>
+              <a href="${sponsorHref}" class="btn btn-gold btn-sm">Partner &amp; Sponsor</a>
+              <a href="#partnership" class="btn btn-outline btn-sm">Give Now</a>
+            </div>
+          </div>
+        </article>`;
+    }).join("");
+
+    return `
+      <section class="outreach-hero">
+        <div class="container">
+          <div class="eyebrow">Events &bull; Frontline Witness &amp; Mercy</div>
+          <h1>Taking the Gospel &amp; Mercy to Every Street</h1>
+          <p>Christ Martyrs Testimony carries repentance, Scripture, and tangible compassion into town centres, hospitals, correctional facilities, and households across our regions.</p>
+          <div class="btn-group" style="justify-content:flex-start;">
+            <a href="#partnership" class="btn btn-gold">Partner &amp; Sponsor an Outreach</a>
+            <a href="#contact?topic=${encodeURIComponent("Outreach Volunteer & Sponsorship")}" class="btn btn-outline">Volunteer or Support</a>
+          </div>
+          <div class="outreach-stats-strip">
+            <div class="outreach-stat"><strong>8+</strong><span>Branches &amp; Witness Hubs</span></div>
+            <div class="outreach-stat"><strong>Monthly</strong><span>Public &amp; Mercy Drives</span></div>
+            <div class="outreach-stat"><strong>100%</strong><span>Scripture &amp; Prayer Centered</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div class="eyebrow">Featured Outreach</div>
+            <h2>Spotlight Mission</h2>
+            <p>Shareable stories and photos of how your partnership fuels active evangelism and mercy.</p>
+          </div>
+
+          <article class="outreach-spotlight-card">
+            <div class="outreach-spotlight-media">
+              <img src="${featured.image}" alt="${featured.title}" loading="lazy" />
+            </div>
+            <div class="outreach-spotlight-body">
+              <div>
+                <div class="media-card-meta">${featured.category} &middot; ${featured.status}</div>
+                <h3 style="font-size:1.95rem;margin-bottom:0.65rem;">${featured.title}</h3>
+                <div class="impact-pill">${featured.impact}</div>
+                <p style="color:var(--text-muted);">${featured.summary}</p>
+                <div class="media-meta-facts">
+                  <div><strong>Where Held</strong>${featured.location}</div>
+                  <div><strong>When Held</strong>${featured.whenHeld}</div>
+                </div>
+              </div>
+              <div class="media-card-actions">
+                <a href="#outreach-details?id=${encodeURIComponent(featured.id)}" class="btn btn-primary btn-sm">Full Outreach Story</a>
+                <a href="#partnership" class="btn btn-gold btn-sm">Partner &amp; Sponsor</a>
+                <a href="#contact?topic=${encodeURIComponent("Sponsor Outreach: " + featured.title)}" class="btn btn-outline btn-sm">Support Drive</a>
+              </div>
+            </div>
+          </article>
+
+          <h3 class="subsection-title">More Outreach Programs</h3>
+          <div class="grid grid-2">${othersHtml}</div>
+
+          <div class="sponsor-callout">
+            <div>
+              <div class="eyebrow" style="margin-bottom:0.35rem;">Harvest &amp; Mercy Partnership</div>
+              <h3 style="margin:0 0 0.35rem;">Sponsor Bibles, Relief Packs, or Transport</h3>
+              <p style="margin:0;color:var(--text-muted);">Stand with our evangelism and chaplaincy teams through direct giving or sponsorship.</p>
+            </div>
+            <div class="btn-group">
+              <a href="#partnership" class="btn btn-gold">View Banking Details</a>
+              <a href="#contact?topic=${encodeURIComponent("Outreach Sponsorship")}" class="btn btn-primary">Become a Sponsor</a>
+            </div>
+          </div>
+        </div>
+      </section>`;
+  }
+
+  function renderOutreachDetails(id) {
+    const o = data.outreaches.find((item) => item.id === id) || data.outreaches[0];
+    const galleryHtml = (o.gallery && o.gallery.length)
+      ? `<h3 class="subsection-title">Field Photographs</h3><div class="gallery-strip">${o.gallery.map((src) => `<img src="${src}" alt="${o.title} field photo" loading="lazy" />`).join("")}</div>`
+      : "";
+    const highlightsHtml = (o.highlights && o.highlights.length)
+      ? `<h3 class="subsection-title">Program Highlights</h3><ul class="theme-list">${o.highlights.map((h) => `<li>${h}</li>`).join("")}</ul>`
+      : "";
+
+    return `
+      <section class="section">
+        <div class="container">
+          <a href="#outreaches" class="back-link">&larr; Back to All Outreaches</a>
+          <article class="article-detail">
+            <img src="${o.image}" alt="${o.title}" class="article-hero-img" />
+            <div class="eyebrow">${o.category} &middot; ${o.status}</div>
+            <h1>${o.title}</h1>
+            <p class="article-subtitle">${o.summary}</p>
+            <div class="impact-pill">${o.impact}</div>
+
+            <table class="meta-table">
+              <tbody>
+                <tr><th>Where Held</th><td>${o.location}</td></tr>
+                <tr><th>When Held</th><td>${o.whenHeld}</td></tr>
+                <tr><th>Overview</th><td>${o.overview}</td></tr>
+              </tbody>
+            </table>
+
+            ${highlightsHtml}
+            ${galleryHtml}
+
+            <div class="sponsor-callout">
+              <div>
+                <div class="card-meta" style="margin-bottom:0.25rem;">Partner With This Outreach</div>
+                <h3 style="margin:0 0 0.25rem;">Sponsor, Give, or Volunteer</h3>
+                <p style="margin:0;color:var(--text-muted);">Use reference <strong>OUTREACH - ${o.title}</strong> when giving.</p>
+              </div>
+              <div class="btn-group">
+                <a href="#partnership" class="btn btn-gold">Partner &amp; Give</a>
+                <a href="#contact?topic=${encodeURIComponent("Sponsor Outreach: " + o.title)}" class="btn btn-primary">Sponsor / Volunteer</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>`;
+  }
+
+  /* --- BLOG --- */
+  function countBy(list, getter) {
+    const map = new Map();
+    list.forEach((item) => getter(item).forEach((v) => map.set(v, (map.get(v) || 0) + 1)));
+    return Array.from(map.entries());
+  }
+
+  function buildBlogFilterUrl(filters) {
+    const p = new URLSearchParams();
+    if (filters.q) p.set("q", filters.q);
+    if (filters.category) p.set("category", filters.category);
+    if (filters.author) p.set("author", filters.author);
+    if (filters.tag) p.set("tag", filters.tag);
+    const qs = p.toString();
+    return qs ? `#blog?${qs}` : "#blog";
+  }
+
+  function renderBlog(filters) {
+    const q = (filters.q || "").trim();
+    const qLower = q.toLowerCase();
+    const category = filters.category || "";
+    const author = filters.author || "";
+    const tag = filters.tag || "";
+
+    const filtered = data.blog.filter((post) => {
+      if (category && post.category !== category) return false;
+      if (author && post.author !== author) return false;
+      if (tag && !post.tags.includes(tag)) return false;
+      if (qLower) {
+        const hay = `${post.title} ${post.subtitle} ${post.excerpt} ${post.category} ${post.author} ${post.tags.join(" ")} ${post.body.join(" ")}`.toLowerCase();
+        if (!hay.includes(qLower)) return false;
+      }
+      return true;
+    });
+
+    const hasFilter = Boolean(q || category || author || tag);
+    const activeChips = [];
+    if (q) activeChips.push(`Search: "${q}"`);
+    if (category) activeChips.push(`Category: ${category}`);
+    if (author) activeChips.push(`Writer: ${author}`);
+    if (tag) activeChips.push(`Tag: #${tag}`);
+
+    const cardsHtml = filtered.length
+      ? filtered.map((post) => {
+          const tagsHtml = post.tags.map((t) => `<a href="${buildBlogFilterUrl({ tag: t })}" class="meta-pill-link ${t === tag ? "active" : ""}">#${t}</a>`).join("");
+          return `
+            <article class="blog-card">
+              <a href="#blog-article?id=${encodeURIComponent(post.id)}" class="blog-card-media"><img src="${post.image}" alt="${post.title}" loading="lazy" /></a>
+              <div class="blog-card-body">
+                <div>
+                  <div class="blog-meta-line">
+                    <a href="${buildBlogFilterUrl({ category: post.category })}" class="meta-pill-link ${post.category === category ? "active" : ""}">${post.category}</a>
+                    <span class="blog-meta-sep">&bull;</span>
+                    <span>${post.date}</span>
+                    <span class="blog-meta-sep">&bull;</span>
+                    <span class="blog-writer-inline">By <a href="${buildBlogFilterUrl({ author: post.author })}" class="meta-pill-link ${post.author === author ? "active" : ""}">${post.author}</a></span>
+                  </div>
+                  <h3><a href="#blog-article?id=${encodeURIComponent(post.id)}">${post.title}</a></h3>
+                  <p class="blog-subtitle">${post.subtitle}</p>
+                  <p class="blog-excerpt">${post.excerpt}</p>
+                  <div class="blog-tags-row">${tagsHtml}</div>
+                </div>
+                <div class="blog-card-footer"><a href="#blog-article?id=${encodeURIComponent(post.id)}" class="btn btn-primary btn-sm">Read More &rarr;</a></div>
+              </div>
+            </article>`;
+        }).join("")
+      : `<div class="card"><div><h3>No matching articles found</h3><p>Try clearing your filter or searching with another keyword.</p></div><a href="#blog" class="btn btn-outline btn-sm">Show All Articles</a></div>`;
+
+    const catListHtml = countBy(data.blog, (p) => [p.category]).map(([c, cnt]) => `<li><a href="${buildBlogFilterUrl({ category: c })}" class="sidebar-link-btn ${c === category ? "active" : ""}"><span>${c}</span><span>${cnt}</span></a></li>`).join("");
+    const writerListHtml = countBy(data.blog, (p) => [p.author]).map(([w, cnt]) => `<li><a href="${buildBlogFilterUrl({ author: w })}" class="sidebar-link-btn ${w === author ? "active" : ""}"><span>${w}</span><span>${cnt}</span></a></li>`).join("");
+    const tagsCloudHtml = countBy(data.blog, (p) => p.tags).map(([t, cnt]) => `<a href="${buildBlogFilterUrl({ tag: t })}" class="meta-pill-link ${t === tag ? "active" : ""}">#${t} (${cnt})</a>`).join("");
+    const recentHtml = data.blog.slice(0, 5).map((p) => `<li><a href="#blog-article?id=${encodeURIComponent(p.id)}" class="sidebar-link-btn"><span>${p.title}</span></a></li>`).join("");
+
+    return `
+      <section class="section">
+        <div class="container">
+          <div class="section-header"><div class="eyebrow">Resources &bull; Blog</div><h2>Articles &amp; Reflections</h2><p>Click any category, writer, or tag to filter articles—or select <strong>Read More</strong> to open the full post.</p></div>
+          <div class="blog-layout">
+            <div class="blog-feed">
+              ${hasFilter ? `<div class="blog-filter-banner"><span>Showing <strong>${filtered.length}</strong> article(s) for <strong>${activeChips.join(" · ")}</strong></span><a href="#blog" class="btn btn-outline btn-sm">Clear Filters</a></div>` : ""}
+              ${cardsHtml}
+            </div>
+            <aside class="blog-sidebar" aria-label="Blog Search and Filters">
+              <div class="sidebar-box"><h3>Search Articles</h3><form id="blogSearchForm" class="sidebar-search-row"><input type="search" id="blogSearchInput" value="${q.replace(/"/g, "&quot;")}" placeholder="Search topics, words..." aria-label="Search blog articles" /><button type="submit" class="btn btn-primary btn-sm">Go</button></form></div>
+              <div class="sidebar-box"><h3>Categories</h3><ul class="sidebar-list">${catListHtml}</ul></div>
+              <div class="sidebar-box"><h3>Writers</h3><ul class="sidebar-list">${writerListHtml}</ul></div>
+              <div class="sidebar-box"><h3>Tags</h3><div class="tag-cloud">${tagsCloudHtml}</div></div>
+              <div class="sidebar-box"><h3>Previous Articles</h3><ul class="sidebar-list">${recentHtml}</ul></div>
+            </aside>
+          </div>
+        </div>
+      </section>`;
+  }
+
+  function renderBlogArticle(articleId) {
+    const post = data.blog.find((p) => p.id === articleId) || data.blog[0];
+    const tagsHtml = post.tags.map((t) => `<a href="${buildBlogFilterUrl({ tag: t })}" class="meta-pill-link">#${t}</a>`).join("");
+    const paragraphsHtml = post.body.map((para) => `<p>${para}</p>`).join("");
+    const galleryHtml = (post.gallery && post.gallery.length) ? `<div class="gallery-strip">${post.gallery.map((src) => `<img src="${src}" alt="${post.title} related photo" loading="lazy" />`).join("")}</div>` : "";
+    return `<section class="section"><div class="container"><a href="#blog" class="back-link">&larr; Back to All Blog Articles</a><article class="article-detail"><img src="${post.image}" alt="${post.title}" class="article-hero-img" /><div class="blog-meta-line"><a href="${buildBlogFilterUrl({ category: post.category })}" class="meta-pill-link">${post.category}</a><span class="blog-meta-sep">&bull;</span><span>${post.date}</span><span class="blog-meta-sep">&bull;</span><span class="blog-writer-inline">By <a href="${buildBlogFilterUrl({ author: post.author })}" class="meta-pill-link">${post.author}</a></span></div><h1>${post.title}</h1><p class="article-subtitle">${post.subtitle}</p><div class="blog-tags-row">${tagsHtml}</div><div class="article-body">${paragraphsHtml}${galleryHtml}</div><div class="blog-card-footer" style="margin-top:2rem;"><a href="#blog" class="btn btn-outline btn-sm">&larr; All Articles</a><a href="#contact?topic=${encodeURIComponent("Blog Feedback: " + post.title)}" class="btn btn-primary btn-sm">Share Feedback / Prayer</a></div></article></div></section>`;
   }
 
   function renderConference() {
@@ -240,7 +654,7 @@
   }
 
   function renderContact(prefillTopic) {
-    return `<section class="section"><div class="container"><div class="section-header"><div class="eyebrow">Connect</div><h2>Visit, Inquire, or Request Prayer</h2><p>Reach out to our ministry office for branch directions, conference registration, prayer requests, or book orders.</p></div><div class="form-wrap"><form id="contactForm"><div class="form-field"><label for="fullName">Full Name</label><input id="fullName" name="fullName" type="text" required placeholder="Your name" /></div><div class="form-field"><label for="email">Email Address</label><input id="email" name="email" type="email" required placeholder="you@example.com" /></div><div class="form-field"><label for="topic">Subject</label><input id="topic" name="topic" type="text" value="${prefillTopic || ""}" placeholder="Prayer request, conference, or book inquiry" /></div><div class="form-field"><label for="message">Message</label><textarea id="message" name="message" rows="5" required placeholder="Write your message here..."></textarea></div><button type="submit" class="btn btn-primary">Send Message</button><div id="formStatus" class="form-status" role="status"></div></form></div></div></section>`;
+    return `<section class="section"><div class="container"><div class="section-header"><div class="eyebrow">Connect</div><h2>Visit, Inquire, Sponsor, or Request Prayer</h2><p>Reach out to our ministry office for branch directions, project sponsorship, outreach support, or book orders.</p></div><div class="form-wrap"><form id="contactForm"><div class="form-field"><label for="fullName">Full Name</label><input id="fullName" name="fullName" type="text" required placeholder="Your name" /></div><div class="form-field"><label for="email">Email Address</label><input id="email" name="email" type="email" required placeholder="you@example.com" /></div><div class="form-field"><label for="topic">Subject</label><input id="topic" name="topic" type="text" value="${prefillTopic || ""}" placeholder="Sponsorship, prayer request, conference, or book inquiry" /></div><div class="form-field"><label for="message">Message</label><textarea id="message" name="message" rows="5" required placeholder="Write your message here..."></textarea></div><button type="submit" class="btn btn-primary">Send Message</button><div id="formStatus" class="form-status" role="status"></div></form></div></div></section>`;
   }
 
   function renderRoute() {
@@ -262,13 +676,25 @@
       case "branch-details": html = renderBranchDetails(itemId); activeNav = "about"; break;
       case "partnership": html = renderPartnership(); activeNav = "about"; break;
       case "all-sermons": html = renderAllSermons(); activeNav = "resources"; break;
+      case "sermon-details": html = renderSermonDetails(itemId); activeNav = "resources"; break;
       case "all-books": html = renderAllBooks(); activeNav = "resources"; break;
       case "book-details": html = renderBookDetails(itemId); activeNav = "resources"; break;
       case "campaigns": html = renderCampaigns(); activeNav = "resources"; break;
       case "projects": html = renderProjects(); activeNav = "resources"; break;
-      case "blog": html = renderBlog(); activeNav = "resources"; break;
+      case "project-details": html = renderProjectDetails(itemId); activeNav = "resources"; break;
+      case "blog":
+        html = renderBlog({
+          q: params.get("q") || "",
+          category: params.get("category") || "",
+          author: params.get("author") || "",
+          tag: params.get("tag") || ""
+        });
+        activeNav = "resources";
+        break;
+      case "blog-article": html = renderBlogArticle(itemId); activeNav = "resources"; break;
       case "conference": html = renderConference(); activeNav = "events"; break;
       case "outreaches": html = renderOutreaches(); activeNav = "events"; break;
+      case "outreach-details": html = renderOutreachDetails(itemId); activeNav = "events"; break;
       case "contact": html = renderContact(prefillTopic); break;
       case "home":
       default: html = renderHome(); activeNav = "home"; break;
@@ -276,6 +702,16 @@
 
     app.innerHTML = html;
     if (route === "home" || !route) initHeroSlider();
+
+    const searchForm = document.getElementById("blogSearchForm");
+    if (searchForm) {
+      searchForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const input = document.getElementById("blogSearchInput");
+        const val = input ? input.value.trim() : "";
+        window.location.hash = buildBlogFilterUrl({ q: val });
+      });
+    }
 
     navLinks.forEach((link) => link.classList.toggle("active", link.dataset.route === activeNav));
     dropdownItems.forEach((item) => item.classList.toggle("active", item.dataset.route === route));
