@@ -146,9 +146,19 @@
             </article>
           </div>
 
-          <div class="section-header">
+          <div class="header">
             <h2>Church Leadership</h2>
             <p>The church is led by Pastor Elias Lechesa, who is a born again believer and grew up in the city of Bloemfontein. Elias was born again in January 2005 in the main auditorium of Christian Revival Church, Bloemfontein branch. It was from there that he learnt how to how walk in Christ and was descipled through teachings from the church.
+            </p>
+          </div>
+          <div class="header">
+            <h2>Our Statement of Faith</h2>
+            <p>As a church, we have a public declaration and statement of our faith:
+                <ul>
+                  <li>We believe in the Trinity, one God manifested in three Persons - Father, Son and Holy Ghost.</li>
+                  <li>We believe in the bible, and that the teachings of scripture are final authority over us.</li>
+                  <li>We believe that Jesus, the Son of God, came in the flesh and was crucified, buried and rose again to live according to the scriptures.</li>
+                </ul>
             </p>
           </div>
 
