@@ -146,21 +146,11 @@
             </article>
           </div>
 
-          <div class="grid grid-2">
-            <article class="card"><div>
-              <div class="card-meta">Mission</div>
-                <h3>Sound Doctrine &amp; Prayer</h3>
-                <p>We devote our gatherings to the preaching of scripture, earnest intercession, and the maturing of believers.</p>
-              </div>
-              <a href="#campaigns" class="card-link">See Our Campaigns</a>
-            </article>
-            <article class="card"><div>
-              <div class="card-meta">Leadership</div>
-                <h3>Prophet Elias Lechesa</h3>
-                <p>Founder of Christ Martyrs Testimony, headquartered in Sasolburg, Free State, with regional assemblies across South Africa.</p>
-              </div>
-              <a href="#ministries" class="card-link">Explore Ministries</a>
-            </article>
+          <div class="section-header">
+            <div class="eyebrow">Our Church</div>
+            <h2>Christ Martyrs Testimony</h2>
+            <p>Our name reflects a solemn conviction: the church exists to bear faithful witness to Jesus Christ in word, doctrine, and daily conduct.
+            </p>
           </div>
 
         </div>
