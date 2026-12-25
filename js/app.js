@@ -147,9 +147,8 @@
           </div>
 
           <div class="section-header">
-            <div class="eyebrow">Our Church</div>
-            <h2>Christ Martyrs Testimony</h2>
-            <p>Our name reflects a solemn conviction: the church exists to bear faithful witness to Jesus Christ in word, doctrine, and daily conduct.
+            <h2>Church Leadership</h2>
+            <p>The church is led by Pastor Elias Lechesa, who is a born again believer and grew up in the city of Bloemfontein. Elias was born again in January 2005 in the main auditorium of Christian Revival Church, Bloemfontein branch. It was from there that he learnt how to how walk in Christ and was descipled through teachings from the church.
             </p>
           </div>
 
