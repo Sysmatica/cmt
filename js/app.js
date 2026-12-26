@@ -788,6 +788,112 @@
     return `<section class="section"><div class="container"><div class="section-header"><div class="eyebrow">Connect</div><h2>Visit, Inquire, Sponsor, or Request Prayer</h2><p>Reach out to our ministry office for branch directions, project sponsorship, outreach support, or book orders.</p></div><div class="form-wrap"><form id="contactForm"><div class="form-field"><label for="fullName">Full Name</label><input id="fullName" name="fullName" type="text" required placeholder="Your name" /></div><div class="form-field"><label for="email">Email Address</label><input id="email" name="email" type="email" required placeholder="you@example.com" /></div><div class="form-field"><label for="topic">Subject</label><input id="topic" name="topic" type="text" value="${prefillTopic || ""}" placeholder="Sponsorship, prayer request, conference, or book inquiry" /></div><div class="form-field"><label for="message">Message</label><textarea id="message" name="message" rows="5" required placeholder="Write your message here..."></textarea></div><button type="submit" class="btn btn-primary">Send Message</button><div id="formStatus" class="form-status" role="status"></div></form></div></div></section>`;
   }
 
+  // DYNAMIC OPEN GRAPH UPDATER: Updates <meta property="og:*"> & twitter:* on each route
+  function setMetaContent(selector, value) {
+    let el = document.querySelector(selector);
+    if (!el) {
+      el = document.createElement("meta");
+      if (selector.includes("property=")) {
+        el.setAttribute("property", selector.match(/property="([^"]+)"/)[1]);
+      } else if (selector.includes("name=")) {
+        el.setAttribute("name", selector.match(/name="([^"]+)"/)[1]);
+      }
+      document.head.appendChild(el);
+    }
+    el.setAttribute("content", value);
+  }
+
+  function toAbsoluteUrl(pathOrUrl) {
+    if (!pathOrUrl) return window.location.href;
+    if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;
+    return new URL(pathOrUrl, window.location.href).href;
+  }
+
+  function updateOpenGraph(meta) {
+    const title = meta.title || data.churchName;
+    const description = meta.description || data.tagline;
+    const image = toAbsoluteUrl(meta.image || "assets/cmt-logo.jpeg");
+    const url = window.location.href;
+    const type = meta.type || "website";
+
+    document.title = title;
+    setMetaContent('meta[name="description"]', description);
+    setMetaContent('meta[property="og:type"]', type);
+    setMetaContent('meta[property="og:site_name"]', data.churchName);
+    setMetaContent('meta[property="og:title"]', title);
+    setMetaContent('meta[property="og:description"]', description);
+    setMetaContent('meta[property="og:image"]', image);
+    setMetaContent('meta[property="og:url"]', url);
+    setMetaContent('meta[name="twitter:title"]', title);
+    setMetaContent('meta[name="twitter:description"]', description);
+    setMetaContent('meta[name="twitter:image"]', image);
+  }
+
+  function getRouteOpenGraph(route, itemId) {
+    const defaultImg = "assets/cmt-logo.jpeg";
+    switch (route) {
+      case "about":
+        return { title: "Our Church — " + data.churchName, description: "Mission, Vision, Assemblies, Statement of Faith, and Leadership.", image: defaultImg };
+      case "ministries":
+        return { title: "Ministries — " + data.churchName, description: "Explore Kids Church, Youth, Married Couples, Music, and Outreach ministries.", image: defaultImg };
+      case "ministry-details": {
+        const m = data.ministries.find((x) => x.id === itemId) || data.ministries[0];
+        return { title: m.name + " — " + data.churchName, description: m.summary, image: m.image || defaultImg };
+      }
+      case "branches":
+        return { title: "Branches & Service Times — " + data.churchName, description: "Headquarters in Sasolburg and regional branches across South Africa.", image: defaultImg };
+      case "branch-details": {
+        const b = data.branches.find((x) => x.id === itemId) || data.branches[0];
+        return { title: b.name + " — " + data.churchName, description: b.overview, image: defaultImg };
+      }
+      case "partnership":
+        return { title: "Partnership & Giving — " + data.churchName, description: data.partnership.intro, image: defaultImg };
+      case "all-sermons":
+        return { title: "Sermons — " + data.churchName, description: "Expository sermons and teaching notes.", image: (data.sermons[0] && data.sermons[0].image) || defaultImg };
+      case "sermon-details": {
+        const s = data.sermons.find((x) => x.id === itemId) || data.sermons[0];
+        return { title: s.title + " — " + data.churchName, description: s.description, image: s.image || defaultImg, type: "article" };
+      }
+      case "all-books":
+        return { title: "Books — " + data.churchName, description: "Publications by Prophet Elias Lechesa and ministry press.", image: defaultImg };
+      case "book-details": {
+        const bk = data.books.find((x) => x.id === itemId) || data.books[0];
+        return { title: bk.title + " — " + data.churchName, description: bk.summary, image: defaultImg, type: "book" };
+      }
+      case "campaigns":
+        return { title: "Campaigns — " + data.churchName, description: "Active and previous church-wide prayer and Scripture campaigns.", image: (data.campaigns[0] && data.campaigns[0].image) || defaultImg };
+      case "campaign-details": {
+        const c = data.campaigns.find((x) => x.id === itemId) || data.campaigns[0];
+        return { title: c.title + " — " + data.churchName, description: (c.theme ? c.theme + " — " : "") + c.summary, image: c.image || defaultImg, type: "article" };
+      }
+      case "projects":
+        return { title: "Projects — " + data.churchName, description: "Building, literature, and broadcast infrastructure projects.", image: (data.projects[0] && data.projects[0].image) || defaultImg };
+      case "project-details": {
+        const p = data.projects.find((x) => x.id === itemId) || data.projects[0];
+        return { title: p.title + " — " + data.churchName, description: p.summary, image: p.image || defaultImg, type: "article" };
+      }
+      case "blog":
+        return { title: "Blog & Reflections — " + data.churchName, description: "Articles on Scripture, family, discipleship, and witness.", image: (data.blog[0] && data.blog[0].image) || defaultImg };
+      case "blog-article": {
+        const post = data.blog.find((x) => x.id === itemId) || data.blog[0];
+        return { title: post.title + " — " + data.churchName, description: post.excerpt, image: post.image || defaultImg, type: "article" };
+      }
+      case "conference":
+        return { title: data.conference.name + " — " + data.churchName, description: data.conference.description, image: defaultImg };
+      case "outreaches":
+        return { title: "Outreaches — " + data.churchName, description: "Streets, prison, hospital, and household relief missions.", image: (data.outreaches[0] && data.outreaches[0].image) || defaultImg };
+      case "outreach-details": {
+        const o = data.outreaches.find((x) => x.id === itemId) || data.outreaches[0];
+        return { title: o.title + " — " + data.churchName, description: o.summary, image: o.image || defaultImg, type: "article" };
+      }
+      case "contact":
+        return { title: "Visit & Contact — " + data.churchName, description: "Plan your visit, inquire about sponsorship, or send a prayer request.", image: defaultImg };
+      case "home":
+      default:
+        return { title: data.churchName, description: (data.heroSlides[0] && data.heroSlides[0].subtitle) || data.tagline, image: defaultImg };
+    }
+  }
+
   // HASH ROUTER: Parses #route?params and renders the matching view
   function renderRoute() {
     stopSlider();
@@ -834,6 +940,7 @@
     }
 
     app.innerHTML = html;
+    updateOpenGraph(getRouteOpenGraph(route, itemId));
     if (route === "home" || !route) initHeroSlider();
 
     const searchForm = document.getElementById("blogSearchForm");
