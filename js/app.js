@@ -141,6 +141,26 @@
             </div>
           </article>
         </div>
+      </section>
+      <section class="section" style="background: #fffdf9;">
+        <div class="container">
+          <div class="visit-callout">
+            <div>
+              <div class="eyebrow" style="margin-bottom:0.35rem;">${(data.visitInfo && data.visitInfo.eyebrow) || "Plan Your Next Visit"}</div>
+              <h2 style="margin:0 0 0.5rem;">${(data.visitInfo && data.visitInfo.heading) || "We Would Love to Welcome You"}</h2>
+              <p style="margin:0;color:var(--text-muted);">${(data.visitInfo && data.visitInfo.subheading) || ""}</p>
+              <div class="visit-details-grid">
+                <div class="visit-detail-box"><strong>Where We Are</strong>${(data.visitInfo && data.visitInfo.hqLocation) || ""}</div>
+                <div class="visit-detail-box"><strong>Service Times</strong>${(data.visitInfo && data.visitInfo.serviceTimes) || ""}</div>
+                <div class="visit-detail-box"><strong>What to Expect</strong>${(data.visitInfo && data.visitInfo.whatToExpect) || ""}</div>
+              </div>
+            </div>
+            <div class="btn-group" style="justify-content:flex-start;">
+              <a href="#branches" class="btn btn-primary">View All Branches</a>
+              <a href="#contact?topic=${encodeURIComponent("Plan My Visit")}" class="btn btn-outline">Plan a Visit</a>
+            </div>
+          </div>
+        </div>
       </section>`;
   }
 
@@ -154,19 +174,30 @@
         <div class="container">
           <div class="section-header">
             <div class="eyebrow">Our Church</div>
-            <h2>Christ Martyrs Testimony</h2>
+            <div class="about-title-row">
+              <img src="assets/cmt-logo.jpeg" alt="Christ Martyrs Testimony Logo" class="about-logo" />
+              <h2>Christ Martyrs Testimony</h2>
+            </div>
             <p>Our name reflects a solemn conviction: the church exists to bear faithful witness to Jesus Christ in word, doctrine, and daily conduct.</p>
           </div>
-          <div class="grid grid-2">
+          <div class="grid grid-3">
             <article class="card">
               <div><div class="card-meta">Mission</div><h3>Sound Doctrine &amp; Prayer</h3><p>We devote our gatherings to the preaching of scripture, earnest intercession, and the maturing of believers.</p></div>
               <a href="#branches" class="card-link">View Our Branches</a>
+            </article>
+            <article class="card">
+              <div><div class="card-meta">Vision</div><h3>Faithful End-Time Witness</h3><p>To raise Scripture-rooted assemblies and courageous disciples who bear a credible, living testimony of Jesus Christ across every generation.</p></div>
+              <a href="#partnership" class="card-link">Partner With Us</a>
             </article>
             <article class="card">
               <div><div class="card-meta">Assemblies</div><h3>Regional Witness</h3><p>Headquartered in Sasolburg, Free State, with assemblies and outreach teams serving communities across South Africa.</p></div>
               <a href="#ministries" class="card-link">Explore Ministries</a>
             </article>
           </div>
+
+          <h3 class="subsection-title spacer-top">${faith.heading}</h3>
+          <p style="color:var(--text-muted);margin-bottom:1.25rem;">${faith.intro}</p>
+          <div class="faith-grid">${faithCards}</div>
 
           <h3 class="subsection-title spacer-top">${leaders.heading || "Our Leaders"}</h3>
           <article class="leaders-showcase">
@@ -182,9 +213,22 @@
             </div>
           </article>
 
-          <h3 class="subsection-title spacer-top">${faith.heading}</h3>
-          <p style="color:var(--text-muted);margin-bottom:1.25rem;">${faith.intro}</p>
-          <div class="faith-grid">${faithCards}</div>
+          <div class="visit-callout spacer-top">
+            <div>
+              <div class="eyebrow" style="margin-bottom:0.35rem;">${(data.visitInfo && data.visitInfo.eyebrow) || "Plan Your Next Visit"}</div>
+              <h3 style="margin:0 0 0.45rem;">${(data.visitInfo && data.visitInfo.heading) || "We Would Love to Welcome You"}</h3>
+              <p style="margin:0;color:var(--text-muted);">${(data.visitInfo && data.visitInfo.subheading) || ""}</p>
+              <div class="visit-details-grid">
+                <div class="visit-detail-box"><strong>Where We Are</strong>${(data.visitInfo && data.visitInfo.hqLocation) || ""}</div>
+                <div class="visit-detail-box"><strong>Service Times</strong>${(data.visitInfo && data.visitInfo.serviceTimes) || ""}</div>
+                <div class="visit-detail-box"><strong>What to Expect</strong>${(data.visitInfo && data.visitInfo.whatToExpect) || ""}</div>
+              </div>
+            </div>
+            <div class="btn-group" style="justify-content:flex-start;">
+              <a href="#branches" class="btn btn-primary">View All Branches</a>
+              <a href="#contact?topic=${encodeURIComponent("Plan My Visit")}" class="btn btn-outline">Plan a Visit</a>
+            </div>
+          </div>
         </div>
       </section>`;
   }
@@ -292,9 +336,79 @@
     return `<section class="section"><div class="container"><a href="#all-books" class="back-link">&larr; Back to All Books</a><div class="book-detail-grid"><div class="book-cover-card"><div class="cover-ornament">†</div><div><div class="card-meta">${book.category}</div><h2>${book.title}</h2></div><div class="cover-author">${book.author}</div></div><div><div class="eyebrow">Book Details</div><h2>${book.title}</h2><p>${book.synopsis}</p><table class="meta-table"><tbody><tr><th>Author / Press</th><td>${book.author}</td></tr><tr><th>Category</th><td>${book.category}</td></tr><tr><th>Year</th><td>${book.year}</td></tr><tr><th>Length</th><td>${book.pages}</td></tr><tr><th>Format</th><td>${book.format}</td></tr><tr><th>ISBN</th><td>${book.isbn}</td></tr></tbody></table><h3 class="subsection-title">Key Themes</h3><ul class="theme-list">${themesHtml}</ul><div class="btn-group" style="justify-content:flex-start;"><a href="#contact?topic=${encodeURIComponent("Book Inquiry: " + book.title)}" class="btn btn-primary">Request / Order Copy</a><a href="#all-books" class="btn btn-outline">Browse All Books</a></div></div></div></div></section>`;
   }
 
+  function renderCampaignCard(c) {
+    return `
+      <article class="media-card">
+        <a href="#campaign-details?id=${encodeURIComponent(c.id)}" class="media-card-img-wrap campaign-card-media">
+          <img src="${c.image || "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1200&q=80"}" alt="${c.title}" loading="lazy" />
+        </a>
+        <div class="media-card-body">
+          <div>
+            <span class="campaign-badge">${c.status}</span>
+            <div class="media-card-meta">${c.date || c.period} &middot; ${c.theme || c.title}</div>
+            <h3><a href="#campaign-details?id=${encodeURIComponent(c.id)}">${c.title}</a></h3>
+            <p>${c.summary}</p>
+          </div>
+          <div class="media-card-actions">
+            <a href="#campaign-details?id=${encodeURIComponent(c.id)}" class="btn btn-primary btn-sm">Open Campaign</a>
+            <a href="#contact?topic=${encodeURIComponent("Campaign: " + c.title)}" class="btn btn-outline btn-sm">Get Involved</a>
+          </div>
+        </div>
+      </article>`;
+  }
+
   function renderCampaigns() {
-    const cards = data.campaigns.map((c) => `<article class="card"><div><div class="card-meta">${c.status} &middot; ${c.period}</div><h3>${c.title}</h3><p>${c.summary}</p><p>${c.details}</p></div><a href="#contact?topic=${encodeURIComponent("Campaign: " + c.title)}" class="card-link">Get Involved</a></article>`).join("");
-    return `<section class="section"><div class="container"><div class="section-header"><div class="eyebrow">Resources &bull; Campaigns</div><h2>Church Campaigns</h2><p>Focused seasons of prayer, Scripture renewal, and community impact across all assemblies.</p></div><div class="grid grid-2">${cards}</div></div></section>`;
+    const current = data.campaigns.filter((c) => c.statusType !== "previous");
+    const previous = data.campaigns.filter((c) => c.statusType === "previous");
+    const currentHtml = current.map(renderCampaignCard).join("");
+    const previousHtml = previous.length
+      ? `<h3 class="subsection-title spacer-top">Previous Campaigns</h3><div class="grid grid-2">${previous.map(renderCampaignCard).join("")}</div>`
+      : "";
+    return `
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div class="eyebrow">Resources &bull; Campaigns</div>
+            <h2>Church Campaigns</h2>
+            <p>Focused seasons of prayer, Scripture renewal, and community impact across all assemblies.</p>
+          </div>
+          <div class="grid grid-2">${currentHtml}</div>
+          ${previousHtml}
+        </div>
+      </section>`;
+  }
+
+  function renderCampaignDetails(id) {
+    const c = data.campaigns.find((item) => item.id === id) || data.campaigns[0];
+    const highlightsHtml = (c.highlights || []).map((h) => `<li>${h}</li>`).join("");
+    return `
+      <section class="section">
+        <div class="container">
+          <a href="#campaigns" class="back-link">&larr; Back to All Campaigns</a>
+          <article class="article-detail">
+            <img src="${c.image || "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1200&q=80"}" alt="${c.title}" class="article-hero-img" />
+            <span class="campaign-badge">${c.status}</span>
+            <div class="eyebrow">${c.date || c.period}</div>
+            <h1>${c.title}</h1>
+            <p class="article-subtitle"><strong>Theme:</strong> ${c.theme || c.title}</p>
+            <p>${c.summary}</p>
+            <p>${c.details}</p>
+            <table class="meta-table">
+              <tbody>
+                <tr><th>Title</th><td>${c.title}</td></tr>
+                <tr><th>Theme</th><td>${c.theme || c.title}</td></tr>
+                <tr><th>Date / Period</th><td>${c.date || c.period}</td></tr>
+                <tr><th>Status</th><td>${c.status}</td></tr>
+              </tbody>
+            </table>
+            ${highlightsHtml ? `<h3 class="subsection-title">Campaign Highlights</h3><ul class="theme-list">${highlightsHtml}</ul>` : ""}
+            <div class="btn-group" style="justify-content:flex-start;">
+              <a href="#contact?topic=${encodeURIComponent("Get Involved — Campaign: " + c.title)}" class="btn btn-primary">Get Involved</a>
+              <a href="#partnership" class="btn btn-outline">Partner &amp; Give</a>
+            </div>
+          </article>
+        </div>
+      </section>`;
   }
 
   /* --- PROJECTS --- */
@@ -680,6 +794,7 @@
       case "all-books": html = renderAllBooks(); activeNav = "resources"; break;
       case "book-details": html = renderBookDetails(itemId); activeNav = "resources"; break;
       case "campaigns": html = renderCampaigns(); activeNav = "resources"; break;
+      case "campaign-details": html = renderCampaignDetails(itemId); activeNav = "resources"; break;
       case "projects": html = renderProjects(); activeNav = "resources"; break;
       case "project-details": html = renderProjectDetails(itemId); activeNav = "resources"; break;
       case "blog":

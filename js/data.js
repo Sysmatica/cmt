@@ -176,9 +176,83 @@ window.SITE_DATA = {
       { role: "Host Ministry", name: "Prophet Elias Lechesa", region: "South Africa", bio: "Founder of Christ Martyrs Testimony, headquartered in Sasolburg, Free State." }
     ]
   },
+  visitInfo: {
+    eyebrow: "Plan Your Next Visit",
+    heading: "We Would Love to Welcome You",
+    subheading: "Whether you are visiting for the first time or returning to fellowship, our doors are open.",
+    hqLocation: "Sasolburg Headquarters (Free State) & 8 Regional Branches",
+    serviceTimes: "Sundays: 09:00 Main Service · Wednesdays: 18:00 Prayer & Word · Fridays: 17:30 Youth",
+    whatToExpect: "Scripture-rooted preaching, reverent worship, welcoming kids & family spaces, and personal prayer."
+  },
   campaigns: [
-    { id: "prayer-chain-2026", status: "Ongoing", title: "40 Days of Prayer & Fasting", period: "Annual Season", summary: "Uniting every branch in daily intercession for spiritual renewal, families, and the nations.", details: "Daily prayer guides and focus points are shared through local assemblies and branch WhatsApp groups." },
-    { id: "back-to-the-word", status: "Active", title: "Back to the Word Initiative", period: "Year-Round", summary: "Encouraging every believer and household to read, study, and apply Scripture faithfully together.", details: "Includes reading plans, small-group study notes, and book distributions across our branches." }
+    {
+      id: "prayer-chain-2026",
+      statusType: "current",
+      status: "Active Campaign",
+      title: "40 Days of Prayer & Fasting",
+      theme: "Returning to the Altar in Humility & Courage",
+      period: "January – February 2026",
+      date: "2026 Season",
+      image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1200&q=80",
+      summary: "Uniting every branch in daily intercession for spiritual renewal, families, and the nations.",
+      details: "Daily prayer guides and focus points are shared through local assemblies and branch WhatsApp groups, calling believers to consecrated fasting and corporate altars.",
+      highlights: [
+        "Daily Scripture & fasting guide across all branches",
+        "Wednesday & Friday corporate prayer vigils",
+        "Focused intercession for marriages, youth, and regional witness"
+      ]
+    },
+    {
+      id: "back-to-the-word",
+      statusType: "current",
+      status: "Ongoing Initiative",
+      title: "Back to the Word Initiative",
+      theme: "Rooted in Sound Doctrine & Daily Scripture",
+      period: "2026 – 2027",
+      date: "Year-Round",
+      image: "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=1200&q=80",
+      summary: "Encouraging every believer and household to read, study, and apply Scripture faithfully together.",
+      details: "Includes reading plans, small-group study notes, and book distributions across our branches so every member grows in discernment.",
+      highlights: [
+        "Household Bible reading plans & study notes",
+        "Small-group expository discussions",
+        "Book and Scripture distribution to new believers"
+      ]
+    },
+    {
+      id: "word-and-witness-2025",
+      statusType: "previous",
+      status: "Completed Campaign",
+      title: "Word & Witness Assembly Drive",
+      theme: "Unashamed Testimony in Every Town",
+      period: "August – October 2025",
+      date: "October 2025",
+      image: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1200&q=80",
+      summary: "A previous church-wide mobilization strengthening local evangelism teams and home fellowships.",
+      details: "Completed across Free State, Gauteng, and partner branches with scripture distribution, prayer walks, and follow-up discipleship.",
+      highlights: [
+        "Mobilized local branch evangelism teams",
+        "Distributed Bibles and study booklets",
+        "Connected seekers into neighborhood fellowships"
+      ]
+    },
+    {
+      id: "altar-of-mercy-2024",
+      statusType: "previous",
+      status: "Completed Campaign",
+      title: "Altar of Mercy & Covenant Care",
+      theme: "Bearing One Another's Burdens",
+      period: "May – July 2024",
+      date: "July 2024",
+      image: "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=1200&q=80",
+      summary: "A prior seasonal drive uniting families in practical care, hospital prayer, and widow/orphan support.",
+      details: "Brought together congregations and partners to deliver relief packs, visit care wards, and uphold vulnerable households.",
+      highlights: [
+        "Coordinated branch mercy & care teams",
+        "Delivered household relief & warmth hampers",
+        "Sustained follow-up pastoral visits"
+      ]
+    }
   ],
   projects: [
     {
