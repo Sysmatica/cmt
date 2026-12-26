@@ -12,6 +12,7 @@
   <link rel="icon" type="image/jpeg" href="assets/cmt-logo.jpeg" />
 </head>
 <body>
+  <!-- TOP HEADER BAR: Logo, brand name, and navigation menu -->
   <header class="site-header">
     <div class="container nav-inner">
       <a href="#home" class="brand" data-route="home">
@@ -44,10 +45,10 @@
           <button type="button" class="nav-link nav-dropdown-toggle" data-route="resources" aria-expanded="false" aria-controls="resourcesMenu">
             Resources <span class="caret" aria-hidden="true">&#9662;</span>
           </button>
+          <!-- RESOURCES DROPDOWN: Edit/add/remove resource page links here -->
           <div class="nav-dropdown-menu" id="resourcesMenu" role="menu">
             <a href="#all-sermons" class="dropdown-item" data-route="all-sermons" role="menuitem">Sermons</a>
             <a href="#all-books" class="dropdown-item" data-route="all-books" role="menuitem">Books</a>
-            <a href="#campaigns" class="dropdown-item" data-route="campaigns" role="menuitem">Campaigns</a>
             <a href="#projects" class="dropdown-item" data-route="projects" role="menuitem">Projects</a>
             <a href="#blog" class="dropdown-item" data-route="blog" role="menuitem">Blog</a>
           </div>
@@ -57,8 +58,10 @@
           <button type="button" class="nav-link nav-dropdown-toggle" data-route="events" aria-expanded="false" aria-controls="eventsMenu">
             Events <span class="caret" aria-hidden="true">&#9662;</span>
           </button>
+          <!-- EVENTS DROPDOWN: Edit/add/remove event & campaign links here -->
           <div class="nav-dropdown-menu" id="eventsMenu" role="menu">
             <a href="#conference" class="dropdown-item" data-route="conference" role="menuitem">Conference</a>
+            <a href="#campaigns" class="dropdown-item" data-route="campaigns" role="menuitem">Campaigns</a>
             <a href="#outreaches" class="dropdown-item" data-route="outreaches" role="menuitem">Outreaches</a>
           </div>
         </div>
@@ -68,8 +71,10 @@
     </div>
   </header>
 
+  <!-- DYNAMIC PAGE CONTAINER: js/app.js renders every route inside #app -->
   <main id="app" class="site-main" aria-live="polite"></main>
 
+  <!-- SITE FOOTER: Logo, church summary, quick links, copyright -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>

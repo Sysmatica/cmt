@@ -1,3 +1,12 @@
+/* ============================================================================
+   STYLESHEET GUIDE (EASY EDITING)
+   - Colors & fonts: :root variables at the top
+   - Logo sizes: search for "CHURCH LOGO" (.brand-logo, .footer-logo, .about-logo)
+   - Visit callout: search for "PLAN YOUR NEXT VISIT" (.visit-callout)
+   - Blog search Go button: search for "BLOG SEARCH GO BUTTON FIT"
+   - Sermons & Campaigns cards: .sermon-card-media, .campaign-card-media
+   ============================================================================ */
+
 :root {
   --bg-obsidian: #faf8f4;
   --bg-surface: #ffffff;

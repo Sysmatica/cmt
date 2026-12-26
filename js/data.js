@@ -1,6 +1,16 @@
+/* ============================================================================
+   SITE DATA GUIDE (EASY EDITING)
+   All editable text, images, sermons, books, campaigns, projects, blog posts,
+   branches, ministries, leaders, and visit info live in window.SITE_DATA below.
+   - To add a sermon: copy one object in `sermons` and give it a unique `id`.
+   - To add a campaign: copy one object in `campaigns` (statusType: "current" or "previous").
+   - To update logo/visit details: edit `visitInfo` and `leaders`.
+   ============================================================================ */
+
 window.SITE_DATA = {
   churchName: "Christ Martyrs Testimony",
   tagline: "Witness, Scripture, and Prophetic Order",
+  // --- HERO SLIDER: Slides shown at the top of the Home page ---
   heroSlides: [
     {
       eyebrow: "Welcome Home",
@@ -45,6 +55,7 @@ window.SITE_DATA = {
   ],
 
   homeMinistriesFeatured: ["kids-church", "married-couples", "youth-ministry"],
+  // --- LEADERSHIP: Shown on Home and About pages ---
   leaders: {
     heading: "Our Leaders",
     subheading: "Shepherding the flock with reverence, humility, and sound doctrine.",
@@ -56,6 +67,7 @@ window.SITE_DATA = {
       "Every ministry—from Kids Church and Youth Fellowship to Married Couples and Mercy Outreaches—operates under accountable spiritual oversight."
     ]
   },
+  // --- STATEMENT OF FAITH: Shown on About page before Our Leaders ---
   statementOfFaith: {
     heading: "Statement of Faith",
     intro: "Placeholder structure — add your church's full doctrinal statement of faith here.",
@@ -89,6 +101,7 @@ window.SITE_DATA = {
       referenceNote: "Use reference: PROJECT, OUTREACH, TITHE, OFFERING, or PARTNERSHIP + Your Name"
     }
   },
+  // --- MINISTRIES: Featured on Home and listed under #ministries ---
   ministries: [
     { id: "kids-church", category: "Next Generation", name: "Kids Church", image: "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1200&q=80", lead: "Children's Ministry Team", schedule: "Sundays during main service", location: "All Assemblies", summary: "Grounding children in scripture, reverence for God, and simple, unshakeable faith from an early age.", overview: "Kids Church creates a safe, structured, and Scripture-centered environment where children learn the stories of the Bible, memory verses, prayer, and the fear of the Lord without diluting truth.", focus: ["Age-appropriate Bible teaching and catechism", "Guided prayer and worship habits", "Character formation and obedience to Christ"] },
     { id: "youth-ministry", category: "Next Generation", name: "Youth Ministry", image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=80", lead: "Youth Oversight Team", schedule: "Weekly fellowships & monthly gatherings", location: "Sasolburg HQ & Regional Branches", summary: "Equipping teenagers and young adults to stand firm in doctrine, purity, and bold witness.", overview: "Youth Ministry disciples young believers to navigate pressure, cultural compromise, and calling with biblical conviction.", focus: ["Apologetics, sound doctrine, and discernment", "Accountability circles and mentorship", "Service in local assemblies and outreach"] },
@@ -98,6 +111,7 @@ window.SITE_DATA = {
     { id: "prison-ministry", category: "Mercy & Redemption", name: "Prison Ministry", lead: "Chaplaincy & Visitation Team", schedule: "Approved facility visits & correspondence", location: "Correctional centres across regions", summary: "Ministering grace, restoration, and the hope of Christ to inmates and correctional staff.", overview: "Brings scripture teaching, pastoral counsel, prayer, and literature to men and women in correctional facilities.", focus: ["Bible study and discipleship inside facilities", "Prayer, repentance, and spiritual restoration", "Reintegration encouragement and family support"] },
     { id: "hospital-ministry", category: "Mercy & Intercession", name: "Hospital Ministry", lead: "Pastoral Care & Intercessors", schedule: "Scheduled visitation & on-call prayer", location: "Local hospitals & care wards", summary: "Bringing comfort, scripture, and anointed prayer to the sick, families, and healthcare workers.", overview: "Stands with patients and families in seasons of affliction with quiet presence, biblical hope, and prayer.", focus: ["Bedside prayer and scripture encouragement", "Support for grieving or anxious families", "Coordination with local pastors and elders"] }
   ],
+  // --- BRANCHES: Regional assemblies and service times ---
   branches: [
     { id: "sasolburg", region: "Headquarters", name: "Sasolburg Assembly", address: "Update with street address, Sasolburg, Free State", schedule: "Sunday Service: 09:00 | Midweek Prayer: Wednesday 18:00", pastor: "Prophet Elias Lechesa", phone: "Update with branch phone number", email: "sasolburg@example.com", overview: "Our headquarters assembly in Sasolburg, hosting weekly worship, prayer altars, discipleship, and our annual Gathering of Christ Martyrs.", serviceTimes: ["Sunday Main Service: 09:00", "Wednesday Prayer & Word: 18:00", "Friday Youth Fellowship: 17:30"] },
     { id: "pretoria", region: "Gauteng", name: "Pretoria Branch", address: "Update with street address, Pretoria, Gauteng", schedule: "Sunday Service: 09:00", pastor: "Update with Lead Pastor name", phone: "Update with branch phone number", email: "pretoria@example.com", overview: "Serving believers and families across Tshwane with sound biblical teaching, prayer, and welcoming fellowship.", serviceTimes: ["Sunday Main Service: 09:00", "Midweek Prayer: Update day & time"] },
@@ -108,6 +122,7 @@ window.SITE_DATA = {
     { id: "secunda", region: "Mpumalanga", name: "Secunda Branch", address: "Update with street address, Secunda, Mpumalanga", schedule: "Sunday Service: 09:00", pastor: "Update with Lead Pastor name", phone: "Update with branch phone number", email: "secunda@example.com", overview: "A warm local assembly in Mpumalanga rooted in Scripture, fellowship, and practical care.", serviceTimes: ["Sunday Main Service: 09:00", "Midweek Prayer: Update day & time"] },
     { id: "cape-town", region: "Western Cape", name: "Cape Town Branch", address: "Update with street address, Cape Town, Western Cape", schedule: "Sunday Service: 09:00", pastor: "Update with Lead Pastor name", phone: "Update with branch phone number", email: "capetown@example.com", overview: "Standing as a welcoming light in the Western Cape with clear teaching and earnest prayer.", serviceTimes: ["Sunday Main Service: 09:00", "Midweek Prayer: Update day & time"] }
   ],
+  // --- SERMONS: Add image + notes[] so #sermon-details shows full notes ---
   sermons: [
     {
       id: "holding-fast",
@@ -176,6 +191,7 @@ window.SITE_DATA = {
       { role: "Host Ministry", name: "Prophet Elias Lechesa", region: "South Africa", bio: "Founder of Christ Martyrs Testimony, headquartered in Sasolburg, Free State." }
     ]
   },
+  // --- PLAN YOUR NEXT VISIT: Shown on Home (under Leaders) and About ---
   visitInfo: {
     eyebrow: "Plan Your Next Visit",
     heading: "We Would Love to Welcome You",
@@ -184,6 +200,7 @@ window.SITE_DATA = {
     serviceTimes: "Sundays: 09:00 Main Service · Wednesdays: 18:00 Prayer & Word · Fridays: 17:30 Youth",
     whatToExpect: "Scripture-rooted preaching, reverent worship, welcoming kids & family spaces, and personal prayer."
   },
+  // --- CAMPAIGNS: statusType 'current' vs 'previous' separates active & past ---
   campaigns: [
     {
       id: "prayer-chain-2026",
@@ -254,6 +271,7 @@ window.SITE_DATA = {
       ]
     }
   ],
+  // --- PROJECTS: Building, literature, and media funds ---
   projects: [
     {
       id: "sanctuary-expansion",
@@ -303,6 +321,7 @@ window.SITE_DATA = {
       milestones: ["Audio & camera capture rig", "Archival sermon indexing", "Remote branch stream readiness"]
     }
   ],
+  // --- BLOG ARTICLES: Searchable by q, category, author, and tag ---
   blog: [
     {
       id: "building-a-home-of-prayer",
@@ -390,6 +409,7 @@ window.SITE_DATA = {
       ]
     }
   ],
+  // --- OUTREACHES: Featured spotlight + secondary outreach cards ---
   outreaches: [
     {
       id: "street-evangelism",

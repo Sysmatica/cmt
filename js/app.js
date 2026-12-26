@@ -1,3 +1,13 @@
+/* ============================================================================
+   APP ROUTER & RENDERER GUIDE (EASY EDITING)
+   - Each page has a `renderX()` function (e.g., renderHome, renderAbout,
+     renderAllSermons, renderSermonDetails, renderCampaigns, renderCampaignDetails).
+   - `renderRoute()` maps URL hashes (#about, #all-sermons, #campaigns, etc.) to
+     those functions.
+   - To add a new page: (1) add data in js/data.js, (2) add a render function,
+     (3) add a `case` in renderRoute(), (4) add a link in index.html.
+   ============================================================================ */
+
 (function () {
   const data = window.SITE_DATA;
   const app = document.getElementById("app");
@@ -48,6 +58,7 @@
     startAuto();
   }
 
+  // HOME PAGE: Hero slider, pillars, featured ministries, leaders, plan visit
   function renderHome() {
     const slidesHtml = data.heroSlides.map((s, i) => `
       <div class="hero-slide ${i === 0 ? "active" : ""}">
@@ -164,6 +175,7 @@
       </section>`;
   }
 
+  // ABOUT PAGE: Logo + title, Mission/Vision/Assemblies, Faith, Leaders, Visit
   function renderAbout() {
     const leaders = data.leaders || {};
     const faith = data.statementOfFaith || { heading: "Statement of Faith", intro: "", articles: [] };
@@ -261,6 +273,7 @@
     return `<section class="section"><div class="container"><a href="#branches" class="back-link">&larr; Back to Branches</a><div class="section-header"><div class="eyebrow">About &bull; Partnership</div><h2>${p.heading}</h2><p>${p.intro}</p></div><h3 class="subsection-title">Partnership in Prayer</h3><div class="grid grid-3">${prayerCards}</div><h3 class="subsection-title spacer-top">Tithes, Giving &amp; Offerings — Banking Details</h3><div class="banking-panel"><div class="card-meta">Official Ministry Account</div><table class="meta-table" style="margin-top:0.75rem;margin-bottom:0;"><tbody><tr><th>Bank</th><td>${b.bankName}</td></tr><tr><th>Account Holder</th><td>${b.accountHolder}</td></tr><tr><th>Account Type</th><td>${b.accountType}</td></tr><tr><th>Account Number</th><td>${b.accountNumber}</td></tr><tr><th>Branch Code</th><td>${b.branchCode}</td></tr><tr><th>SWIFT / BIC</th><td>${b.swiftCode}</td></tr></tbody></table><div class="banking-note">${b.referenceNote}</div><div class="section-actions"><a href="#contact?topic=${encodeURIComponent("Partnership & Giving Confirmation")}" class="btn btn-primary">Confirm Partnership / Prayer</a></div></div></div></section>`;
   }
 
+  // SERMONS LIST (#all-sermons): Cards with sermon photos & details link
   function renderAllSermons() {
     const cards = data.sermons.map((s) => `
       <article class="media-card">
@@ -294,6 +307,7 @@
       </section>`;
   }
 
+  // SERMON DETAILS (#sermon-details?id=...): Title, date, preacher, notes
   function renderSermonDetails(id) {
     const s = data.sermons.find((item) => item.id === id) || data.sermons[0];
     const notesHtml = (s.notes || []).map((n) => `<li>${n}</li>`).join("");
@@ -357,6 +371,7 @@
       </article>`;
   }
 
+  // CAMPAIGNS PAGE (#campaigns): Active/ongoing + Previous campaigns
   function renderCampaigns() {
     const current = data.campaigns.filter((c) => c.statusType !== "previous");
     const previous = data.campaigns.filter((c) => c.statusType === "previous");
@@ -378,6 +393,7 @@
       </section>`;
   }
 
+  // CAMPAIGN DETAILS (#campaign-details?id=...): Photo, theme, date, get involved
   function renderCampaignDetails(id) {
     const c = data.campaigns.find((item) => item.id === id) || data.campaigns[0];
     const highlightsHtml = (c.highlights || []).map((h) => `<li>${h}</li>`).join("");
@@ -675,6 +691,7 @@
     return qs ? `#blog?${qs}` : "#blog";
   }
 
+  // BLOG PAGE (#blog): Feed + sidebar search (Go button) & filters
   function renderBlog(filters) {
     const q = (filters.q || "").trim();
     const qLower = q.toLowerCase();
@@ -771,6 +788,7 @@
     return `<section class="section"><div class="container"><div class="section-header"><div class="eyebrow">Connect</div><h2>Visit, Inquire, Sponsor, or Request Prayer</h2><p>Reach out to our ministry office for branch directions, project sponsorship, outreach support, or book orders.</p></div><div class="form-wrap"><form id="contactForm"><div class="form-field"><label for="fullName">Full Name</label><input id="fullName" name="fullName" type="text" required placeholder="Your name" /></div><div class="form-field"><label for="email">Email Address</label><input id="email" name="email" type="email" required placeholder="you@example.com" /></div><div class="form-field"><label for="topic">Subject</label><input id="topic" name="topic" type="text" value="${prefillTopic || ""}" placeholder="Sponsorship, prayer request, conference, or book inquiry" /></div><div class="form-field"><label for="message">Message</label><textarea id="message" name="message" rows="5" required placeholder="Write your message here..."></textarea></div><button type="submit" class="btn btn-primary">Send Message</button><div id="formStatus" class="form-status" role="status"></div></form></div></div></section>`;
   }
 
+  // HASH ROUTER: Parses #route?params and renders the matching view
   function renderRoute() {
     stopSlider();
     const rawHash = window.location.hash.replace(/^#/, "") || "home";
