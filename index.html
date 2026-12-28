@@ -3,19 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Christ Martyrs Testimony</title>
-  <!-- OPEN GRAPH (OG) META TAGS: Updated dynamically in js/app.js on every route change -->
+  <title>Christ Martyrs Testimony — Witness, Scripture, and Prophetic Order</title>
+  <meta name="description" content="A welcoming church family rooted in Scripture, hope, and living witness in Sasolburg and across South Africa." />
+
+  <!-- OPEN GRAPH (OG) META TAGS: Edit these directly for social media previews -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Christ Martyrs Testimony" />
-  <meta property="og:title" content="Christ Martyrs Testimony" />
-  <meta property="og:description" content="A welcoming community rooted in Scripture, hope, and living witness." />
+  <meta property="og:title" content="Christ Martyrs Testimony — Witness, Scripture, and Prophetic Order" />
+  <meta property="og:description" content="A welcoming church family rooted in Scripture, hope, and living witness in Sasolburg and across South Africa." />
   <meta property="og:image" content="assets/cmt-logo.jpeg" />
-  <meta property="og:url" content="" />
+  <meta property="og:url" content="https://example.com/index.html" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Christ Martyrs Testimony" />
-  <meta name="twitter:description" content="A welcoming community rooted in Scripture, hope, and living witness." />
+  <meta name="twitter:title" content="Christ Martyrs Testimony — Witness, Scripture, and Prophetic Order" />
+  <meta name="twitter:description" content="A welcoming church family rooted in Scripture, hope, and living witness in Sasolburg and across South Africa." />
   <meta name="twitter:image" content="assets/cmt-logo.jpeg" />
-  <meta name="description" content="Christ Martyrs Testimony — A welcoming community rooted in Scripture, hope, and living witness." />
+
+  <!-- FONTS & STYLESHEET -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
@@ -26,7 +29,7 @@
   <!-- TOP HEADER BAR: Logo, brand name, and navigation menu -->
   <header class="site-header">
     <div class="container nav-inner">
-      <a href="#home" class="brand" data-route="home">
+      <a href="index.html" class="brand">
         <img src="assets/cmt-logo.jpeg" alt="Christ Martyrs Testimony Logo" class="brand-logo" />
         <span class="brand-name">Christ Martyrs Testimony</span>
       </a>
@@ -38,80 +41,262 @@
       </button>
 
       <nav class="site-nav" id="siteNav" aria-label="Primary">
-        <a href="#home" class="nav-link active" data-route="home">Home</a>
+        <a href="index.html" class="nav-link active">Home</a>
 
+        <!-- ABOUT DROPDOWN -->
         <div class="nav-dropdown" id="aboutDropdown">
-          <button type="button" class="nav-link nav-dropdown-toggle" data-route="about" aria-expanded="false" aria-controls="aboutMenu">
+          <button type="button" class="nav-link nav-dropdown-toggle" aria-expanded="false" aria-controls="aboutMenu">
             About <span class="caret" aria-hidden="true">&#9662;</span>
           </button>
           <div class="nav-dropdown-menu" id="aboutMenu" role="menu">
-            <a href="#about" class="dropdown-item" data-route="about" role="menuitem">Our Church</a>
-            <a href="#ministries" class="dropdown-item" data-route="ministries" role="menuitem">Ministries</a>
-            <a href="#branches" class="dropdown-item" data-route="branches" role="menuitem">Branches</a>
-            <a href="#partnership" class="dropdown-item" data-route="partnership" role="menuitem">Partnership</a>
+            <a href="about.html" class="dropdown-item" role="menuitem">Our Church</a>
+            <a href="ministries.html" class="dropdown-item" role="menuitem">Ministries</a>
+            <a href="branches.html" class="dropdown-item" role="menuitem">Branches</a>
+            <a href="partnership.html" class="dropdown-item" role="menuitem">Partnership</a>
           </div>
         </div>
 
+        <!-- RESOURCES DROPDOWN -->
         <div class="nav-dropdown" id="resourcesDropdown">
-          <button type="button" class="nav-link nav-dropdown-toggle" data-route="resources" aria-expanded="false" aria-controls="resourcesMenu">
+          <button type="button" class="nav-link nav-dropdown-toggle" aria-expanded="false" aria-controls="resourcesMenu">
             Resources <span class="caret" aria-hidden="true">&#9662;</span>
           </button>
-          <!-- RESOURCES DROPDOWN: Edit/add/remove resource page links here -->
           <div class="nav-dropdown-menu" id="resourcesMenu" role="menu">
-            <a href="#all-sermons" class="dropdown-item" data-route="all-sermons" role="menuitem">Sermons</a>
-            <a href="#all-books" class="dropdown-item" data-route="all-books" role="menuitem">Books</a>
-            <a href="#projects" class="dropdown-item" data-route="projects" role="menuitem">Projects</a>
-            <a href="#blog" class="dropdown-item" data-route="blog" role="menuitem">Blog</a>
+            <a href="sermons.html" class="dropdown-item" role="menuitem">Sermons</a>
+            <a href="books.html" class="dropdown-item" role="menuitem">Books</a>
+            <a href="projects.html" class="dropdown-item" role="menuitem">Projects</a>
+            <a href="blog.html" class="dropdown-item" role="menuitem">Blog</a>
           </div>
         </div>
 
+        <!-- EVENTS DROPDOWN (Campaigns is placed here) -->
         <div class="nav-dropdown" id="eventsDropdown">
-          <button type="button" class="nav-link nav-dropdown-toggle" data-route="events" aria-expanded="false" aria-controls="eventsMenu">
+          <button type="button" class="nav-link nav-dropdown-toggle" aria-expanded="false" aria-controls="eventsMenu">
             Events <span class="caret" aria-hidden="true">&#9662;</span>
           </button>
-          <!-- EVENTS DROPDOWN: Edit/add/remove event & campaign links here -->
           <div class="nav-dropdown-menu" id="eventsMenu" role="menu">
-            <a href="#conference" class="dropdown-item" data-route="conference" role="menuitem">Conference</a>
-            <a href="#campaigns" class="dropdown-item" data-route="campaigns" role="menuitem">Campaigns</a>
-            <a href="#outreaches" class="dropdown-item" data-route="outreaches" role="menuitem">Outreaches</a>
+            <a href="conference.html" class="dropdown-item" role="menuitem">Conference</a>
+            <a href="campaigns.html" class="dropdown-item" role="menuitem">Campaigns</a>
+            <a href="outreaches.html" class="dropdown-item" role="menuitem">Outreaches</a>
           </div>
         </div>
 
-        <a href="#contact" class="nav-link" data-route="contact">Visit / Contact</a>
+        <a href="contact.html" class="nav-link">Visit / Contact</a>
       </nav>
     </div>
   </header>
 
-  <!-- DYNAMIC PAGE CONTAINER: js/app.js renders every route inside #app -->
-  <main id="app" class="site-main" aria-live="polite"></main>
+  <!-- MAIN PAGE CONTENT: Edit this section directly -->
+  <main class="site-main">
+    <!-- HERO SLIDER -->
+    <section class="hero-slider" id="heroSlider" aria-label="Featured Highlights">
+      <div class="hero-slide active">
+        <div class="hero-slide-bg" style="background-image: url('https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1600&q=80');"></div>
+        <div class="hero-slide-overlay"></div>
+        <div class="hero-slide-content">
+          <div class="eyebrow">Welcome Home</div>
+          <h1>A Warm Home for Faith, Hope &amp; Living Witness</h1>
+          <p>Christ Martyrs Testimony welcomes families, young adults, and seekers into Scripture-rooted teaching, joyful fellowship, and unshakeable hope in Jesus Christ.</p>
+          <div class="btn-group">
+            <a href="branches.html" class="btn btn-primary">Visit a Branch</a>
+            <a href="about.html" class="btn btn-outline">About Our Church</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-slide">
+        <div class="hero-slide-bg" style="background-image: url('https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=1600&q=80');"></div>
+        <div class="hero-slide-overlay"></div>
+        <div class="hero-slide-content">
+          <div class="eyebrow">Annual International Convocation</div>
+          <h1>Gathering of Christ Martyrs</h1>
+          <p>Join believers from across the nation and beyond as we gather for sound doctrine, earnest prayer, and bold courage for the hour.</p>
+          <div class="btn-group">
+            <a href="conference.html" class="btn btn-primary">Explore Conference</a>
+            <a href="contact.html" class="btn btn-outline">Register Interest</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-slide">
+        <div class="hero-slide-bg" style="background-image: url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1600&q=80');"></div>
+        <div class="hero-slide-overlay"></div>
+        <div class="hero-slide-content">
+          <div class="eyebrow">Next Generation &amp; Family</div>
+          <h1>Raising a Strong, Joyful Generation in Christ</h1>
+          <p>From Kids Church and Youth Fellowship to Married Couples, every generation has a welcoming place to grow, serve, and belong.</p>
+          <div class="btn-group">
+            <a href="ministries.html" class="btn btn-primary">Explore Ministries</a>
+            <a href="outreaches.html" class="btn btn-outline">Join an Outreach</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-slide">
+        <div class="hero-slide-bg" style="background-image: url('https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1600&q=80');"></div>
+        <div class="hero-slide-overlay"></div>
+        <div class="hero-slide-content">
+          <div class="eyebrow">Resources &amp; Teaching</div>
+          <h1>Rooted in Scripture &amp; Sound Teaching</h1>
+          <p>Read books by Prophet Elias Lechesa, listen to expository sermons, and stay encouraged through our campaigns and reflections.</p>
+          <div class="btn-group">
+            <a href="books.html" class="btn btn-primary">Browse Books</a>
+            <a href="sermons.html" class="btn btn-outline">All Sermons</a>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="slider-arrow slider-prev" aria-label="Previous slide">&#8249;</button>
+      <button type="button" class="slider-arrow slider-next" aria-label="Next slide">&#8250;</button>
+      <div class="slider-dots">
+        <button type="button" class="slider-dot active" aria-label="Go to slide 1"></button>
+        <button type="button" class="slider-dot" aria-label="Go to slide 2"></button>
+        <button type="button" class="slider-dot" aria-label="Go to slide 3"></button>
+        <button type="button" class="slider-dot" aria-label="Go to slide 4"></button>
+      </div>
+    </section>
+
+    <!-- SCRIPTURE QUOTE STRIP -->
+    <section class="hero-quote-strip">
+      <div class="container">
+        <blockquote class="scripture-quote">&ldquo;And they overcame him by the blood of the Lamb, and by the word of their testimony.&rdquo;<cite>Revelation 12:11</cite></blockquote>
+      </div>
+    </section>
+
+    <!-- PILLARS -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Our Foundation</div>
+          <h2>Rooted in Grace, Truth &amp; Belonging</h2>
+          <p>A welcoming church family where every generation can grow in Scripture, prayer, and everyday courage.</p>
+        </div>
+        <div class="grid grid-3">
+          <article class="card"><div><div class="card-meta">Pillar I</div><h3>The Living Testimony</h3><p>Proclaiming the unchanging witness of Jesus Christ through scripture, prayer, and faithful endurance.</p></div></article>
+          <article class="card"><div><div class="card-meta">Pillar II</div><h3>Prophetic Order</h3><p>Building assemblies grounded in reverence, sound doctrine, and spiritual accountability rather than spectacle.</p></div></article>
+          <article class="card"><div><div class="card-meta">Pillar III</div><h3>Steadfast Fellowship</h3><p>Strengthening believers across every branch to carry a credible witness in their homes and communities.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED MINISTRIES -->
+    <section class="section" style="background: #fffdf9;">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-header">
+            <div class="eyebrow">Ministries</div>
+            <h2>Growing Together in Every Season</h2>
+            <p>Warm, Scripture-rooted spaces for children, couples, and young adults.</p>
+          </div>
+          <a href="ministries.html" class="btn btn-outline">Show All Ministries</a>
+        </div>
+        <div class="grid grid-3">
+          <article class="media-card">
+            <a href="ministries.html#kids-church" class="media-card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1200&q=80" alt="Kids Church" loading="lazy" />
+            </a>
+            <div class="media-card-body">
+              <div><div class="media-card-meta">Next Generation</div><h3>Kids Church</h3><p>Grounding children in scripture, reverence for God, and simple, unshakeable faith from an early age.</p></div>
+              <div class="media-card-actions"><a href="ministries.html#kids-church" class="btn btn-primary btn-sm">Explore Kids Church</a></div>
+            </div>
+          </article>
+          <article class="media-card">
+            <a href="ministries.html#married-couples" class="media-card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1200&q=80" alt="Married Couples" loading="lazy" />
+            </a>
+            <div class="media-card-body">
+              <div><div class="media-card-meta">Family &amp; Covenant</div><h3>Married Couples</h3><p>Strengthening Christian marriages through covenant fidelity, biblical leadership, and shared prayer.</p></div>
+              <div class="media-card-actions"><a href="ministries.html#married-couples" class="btn btn-primary btn-sm">Explore Married Couples</a></div>
+            </div>
+          </article>
+          <article class="media-card">
+            <a href="ministries.html#youth-ministry" class="media-card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=80" alt="Youth Ministry" loading="lazy" />
+            </a>
+            <div class="media-card-body">
+              <div><div class="media-card-meta">Next Generation</div><h3>Youth Ministry</h3><p>Equipping teenagers and young adults to stand firm in doctrine, purity, and bold witness.</p></div>
+              <div class="media-card-actions"><a href="ministries.html#youth-ministry" class="btn btn-primary btn-sm">Explore Youth Ministry</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR LEADERS -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Leadership</div>
+          <h2>Our Leaders</h2>
+          <p>Shepherding the flock with reverence, humility, and sound doctrine.</p>
+        </div>
+        <article class="leaders-showcase">
+          <div class="leaders-photo-wrap">
+            <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1200&q=80" alt="Prophet Elias Lechesa and First Lady placeholder" loading="lazy" />
+            <div class="leaders-photo-caption">Prophet Elias Lechesa &amp; First Lady &mdash; Placeholder photo (update later)</div>
+          </div>
+          <div class="leaders-body">
+            <div class="card-meta">Pastoral &amp; Elder Oversight</div>
+            <h3>Christ Martyrs Testimony Leadership</h3>
+            <p>Christ Martyrs Testimony is guided by pastoral oversight, elders, and ministry teams committed to Scripture-rooted teaching, prayer, and faithful witness across every branch.</p>
+            <div class="btn-group" style="justify-content:flex-start;">
+              <a href="about.html" class="btn btn-primary">Learn More About Our Leaders</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PLAN YOUR NEXT VISIT -->
+    <section class="section" style="background: #fffdf9;">
+      <div class="container">
+        <div class="visit-callout">
+          <div>
+            <div class="eyebrow" style="margin-bottom:0.35rem;">Plan Your Next Visit</div>
+            <h2 style="margin:0 0 0.5rem;">We Would Love to Welcome You</h2>
+            <p style="margin:0;color:var(--text-muted);">Whether you are visiting for the first time or returning to fellowship, our doors are open.</p>
+            <div class="visit-details-grid">
+              <div class="visit-detail-box"><strong>Where We Are</strong>Sasolburg Headquarters (Free State) &amp; 8 Regional Branches</div>
+              <div class="visit-detail-box"><strong>Service Times</strong>Sundays: 09:00 Main Service &middot; Wednesdays: 18:00 Prayer &amp; Word &middot; Fridays: 17:30 Youth</div>
+              <div class="visit-detail-box"><strong>What to Expect</strong>Scripture-rooted preaching, reverent worship, welcoming kids &amp; family spaces, and personal prayer.</div>
+            </div>
+          </div>
+          <div class="btn-group" style="justify-content:flex-start;">
+            <a href="branches.html" class="btn btn-primary">View All Branches</a>
+            <a href="contact.html" class="btn btn-outline">Plan a Visit</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <!-- SITE FOOTER: Logo, church summary, quick links, copyright -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <div class="footer-brand"><img src="assets/cmt-logo.jpeg" alt="Christ Martyrs Testimony Logo" class="footer-logo" /><p class="footer-title">Christ Martyrs Testimony</p></div>
+        <div class="footer-brand">
+          <img src="assets/cmt-logo.jpeg" alt="Christ Martyrs Testimony Logo" class="footer-logo" />
+          <p class="footer-title">Christ Martyrs Testimony</p>
+        </div>
         <p class="footer-sub">A welcoming family standing on the hope, grace, and living testimony of Jesus Christ.</p>
       </div>
       <div class="footer-links">
-        <a href="#home" data-route="home">Home</a>
-        <a href="#about" data-route="about">Our Church</a>
-        <a href="#ministries" data-route="ministries">Ministries</a>
-        <a href="#branches" data-route="branches">Branches</a>
-        <a href="#partnership" data-route="partnership">Partnership</a>
-        <a href="#all-sermons" data-route="all-sermons">Sermons</a>
-        <a href="#all-books" data-route="all-books">Books</a>
-        <a href="#campaigns" data-route="campaigns">Campaigns</a>
-        <a href="#projects" data-route="projects">Projects</a>
-        <a href="#blog" data-route="blog">Blog</a>
-        <a href="#conference" data-route="conference">Conference</a>
-        <a href="#outreaches" data-route="outreaches">Outreaches</a>
-        <a href="#contact" data-route="contact">Visit / Contact</a>
+        <a href="index.html">Home</a>
+        <a href="about.html">Our Church</a>
+        <a href="ministries.html">Ministries</a>
+        <a href="branches.html">Branches</a>
+        <a href="partnership.html">Partnership</a>
+        <a href="sermons.html">Sermons</a>
+        <a href="books.html">Books</a>
+        <a href="projects.html">Projects</a>
+        <a href="blog.html">Blog</a>
+        <a href="conference.html">Conference</a>
+        <a href="campaigns.html">Campaigns</a>
+        <a href="outreaches.html">Outreaches</a>
+        <a href="contact.html">Visit / Contact</a>
       </div>
       <p class="footer-copy">&copy; <span id="year"></span> Christ Martyrs Testimony. All rights reserved.</p>
     </div>
   </footer>
 
-  <script src="js/data.js"></script>
-  <script src="js/app.js"></script>
+  <!-- LIGHTWEIGHT SITE JS: Mobile menu, dropdowns, hero slider, footer year -->
+  <script src="js/site.js"></script>
+  
 </body>
 </html>
